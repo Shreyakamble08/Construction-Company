@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>Prospecta BuildX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts Preconnect and Import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Italiana&family=Limelight&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts Preconnect and Import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Italiana&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: "#0C2B4E",
+              purple: "#2E5077",
+              cream: "#FFF2EF",
+              beige: "#F3EEEA",
+              gold: "#EFECE3",
+            },
+            fontFamily: {
+              italiana: ["Italiana", "serif"],
+              limelight: ["Limelight", "cursive"],
+              nunito: ["Nunito", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+
+  <style>
+
+    .dropdown-enter {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      .dropdown-enter-active {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.3s, transform 0.3s;
+      }
+
+      .dropdown-exit {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .dropdown-exit-active {
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.3s, transform 0.3s;
+      }
+    .mobile-menu {
+      transform: translateX(-100%);
+      transition: transform 0.3s ease-in-out;
+    }
+    .mobile-menu.active {
+      transform: translateX(0);
+    }
+/* 
+    .filter-btn {
+      padding: 10px 22px;
+      border-radius: 30px;
+      border: 2px solid #0C2B4E;
+      font-size: 15px;
+      font-weight: 500;
+      transition: 0.3s;
+      background: white;
+      color: #0C2B4E;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: #0C2B4E;
+      color: white;
+    } */
+
+    .project-card {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .project-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .status-badge {
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .status-ongoing {
+      background: #E6F0FA;
+      color: #2E5077;
+    }
+    .status-completed {
+      background: #E8F5E9;
+      color: #2E7D32;
+    }
+
+    .category-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.9);
+      color: #0C2B4E;
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="bg-cream">
+
+    <!-- Top Header -->
+    <div class="bg-navy text-white py-2 px-4">
+      <div class="container mx-auto flex justify-between items-center text-sm">
+        <div class="flex space-x-4">
+          <span><i class="fas fa-envelope mr-2"></i>info@prospectabuildx.com</span>
+          <span><i class="fas fa-phone mr-2"></i>+91 9549543838</span>
+        </div>
+        <div class="flex space-x-3">
+          <a href="#" class="hover:text-gold"
+            ><i class="fab fa-facebook"></i
+          ></a>
+          <a href="#" class="hover:text-gold"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a href="#" class="hover:text-gold"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center py-3">
+          <!-- Logo -->
+          <a href="index.html" class="flex items-center space-x-2">
+            <img
+              src="Images/prospecta buildx Logo.jpg"
+              alt="Prospecta BuildX Logo"
+              class="h-20 w-auto object-contain transition-all duration-300 hover:scale-105 -my-2"
+            />
+          </a>
+
+          <!-- Desktop Menu -->
+          <div class="hidden lg:flex space-x-8 items-center relative">
+            <a href="index.html" class="text-navy hover:text-purple font-medium"
+              >Home</a
+            >
+            <a href="about.html" class="text-navy hover:text-purple font-medium"
+              >About</a
+            >
+            <!-- Projects Dropdown -->
+            <div class="relative group" id="projects-dropdown">
+              <a
+                href="projects.html"
+                class="text-navy hover:text-purple font-medium flex items-center"
+              >
+                Projects
+                <i
+                  class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"
+                ></i>
+              </a>
+
+              <!-- Compact Mega Dropdown -->
+              <div
+                id="projects-mega-dropdown"
+                class="absolute top-full mt-1 w-[70vw] max-w-[800px] bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-out translate-y-[-8px] z-50 overflow-hidden left-1/2 -translate-x-1/2"
+              >
+                <div class="container mx-auto px-4 py-3">
+                  <div class="grid grid-cols-2 gap-4">
+                    <!-- Commercial -->
+                    <div>
+                      <div class="flex items-center mb-2">
+                        <img
+                          src="Images/nav1.jpg"
+                          class="w-10 h-10 rounded-md object-cover mr-2"
+                          alt="Commercial"
+                        />
+                        <h3
+                          class="text-sm font-bold text-navy uppercase tracking-wide"
+                        >
+                          Commercial
+                        </h3>
+                      </div>
+
+                      <!-- ✅ FILTER FIXED (added data-filter) -->
+                      <div class="flex space-x-2 mb-2 text-[11px]">
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-navy text-white"
+                          data-filter="ongoing"
+                        >
+                          Ongoing
+                        </button>
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-gray-100 text-navy"
+                          data-filter="completed"
+                        >
+                          Completed
+                        </button>
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-gray-100 text-navy"
+                          data-filter="all"
+                        >
+                          All
+                        </button>
+                      </div>
+
+                      <!-- ✅ GAP REDUCED between title and status -->
+                      <ul class="space-y-1 text-xs project-list">
+                        <li
+                          class="flex items-center justify-between text-navy hover:text-purple transition"
+                          data-type="ongoing"
+                        >
+                          <span class="pr-1">Tower of Ascend</span>
+                          <span
+                            class="text-[9px] bg-purple/10 text-purple px-1 py-0.5 rounded-full"
+                            >Ongoing</span
+                          >
+                        </li>
+
+                        <li
+                          class="flex items-center justify-between text-navy hover:text-purple transition"
+                          data-type="completed"
+                        >
+                          <span class="pr-1">Eco Tower</span>
+                          <span
+                            class="text-[9px] bg-green-100 text-green-700 px-1 py-0.5 rounded-full"
+                            >Completed</span
+                          >
+                        </li>
+                      </ul>
+                    </div>
+
+                    <!-- Industrial -->
+                    <div class="border-l border-gray-200 pl-4">
+                      <div class="flex items-center mb-2">
+                        <img
+                          src="Images/nav2.jpg"
+                          class="w-10 h-10 rounded-md object-cover mr-2"
+                          alt="Industrial"
+                        />
+                        <h3
+                          class="text-sm font-bold text-navy uppercase tracking-wide"
+                        >
+                          Industrial
+                        </h3>
+                      </div>
+
+                      <!-- ✅ FILTER FIXED -->
+                      <div class="flex space-x-2 mb-2 text-[11px]">
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-navy text-white"
+                          data-filter="ongoing"
+                        >
+                          Ongoing
+                        </button>
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-gray-100 text-navy"
+                          data-filter="completed"
+                        >
+                          Completed
+                        </button>
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-gray-100 text-navy"
+                          data-filter="all"
+                        >
+                          All
+                        </button>
+                      </div>
+
+                      <!-- ✅ GAP REDUCED -->
+                      <ul class="space-y-1 text-xs project-list">
+                        <li
+                          class="flex items-center justify-between text-navy hover:text-purple transition"
+                          data-type="ongoing"
+                        >
+                          <span class="pr-1">Precision Park</span>
+                          <span
+                            class="text-[9px] bg-purple/10 text-purple px-1 py-0.5 rounded-full"
+                            >Ongoing</span
+                          >
+                        </li>
+
+                        <li
+                          class="flex items-center justify-between text-navy hover:text-purple transition"
+                          data-type="completed"
+                        >
+                          <span class="pr-1">Industrial Edge</span>
+                          <span
+                            class="text-[9px] bg-green-100 text-green-700 px-1 py-0.5 rounded-full"
+                            >Completed</span
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- View All -->
+                  <div class="mt-3 pt-2 border-t border-gray-200 text-center">
+                    <a
+                      href="projects.html"
+                      class="inline-flex items-center text-purple font-medium hover:text-navy transition text-xs"
+                    >
+                      View All Projects
+                      <i class="fas fa-arrow-right ml-1 text-[10px]"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="group-companies.html"
+              class="text-navy hover:text-purple font-medium"
+              >Group of Companies</a
+            >
+            <a
+              href="gallery.html"
+              class="text-navy hover:text-purple font-medium"
+              >Awards & Gallery</a
+            >
+            <a
+              href="career.html"
+              class="text-navy hover:text-purple font-medium"
+              >Career</a
+            >
+            <a
+              href="contact.html"
+              class="text-navy hover:text-purple font-medium"
+              >Contact</a
+            >
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button class="lg:hidden text-navy" id="mobile-menu-btn">
+            <i class="fas fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobile-menu"
+      class="mobile-menu fixed inset-0 z-50 bg-white lg:hidden"
+    >
+      <div class="flex flex-col h-full">
+        <!-- Mobile Menu Header -->
+        <div
+          class="flex justify-between items-center p-4 border-b border-gray-200"
+        >
+          <a href="index.html" class="flex items-center space-x-2">
+            <img
+              src="Images/prospecta buildx Logo.jpg"
+              alt="Prospecta BuildX Logo"
+              class="h-16 w-auto object-contain"
+            />
+          </a>
+          <button id="close-menu-btn" class="text-navy p-2">
+            <i class="fas fa-times text-2xl"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Items -->
+        <div class="flex-1 overflow-y-auto py-4 px-4">
+          <ul class="space-y-2">
+            <li>
+              <a
+                href="index.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="about.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >About</a
+              >
+            </li>
+            <li>
+              <a
+                href="group-companies.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Group of Companies</a
+              >
+            </li>
+
+            <!-- Mobile Projects Dropdown -->
+            <li class="relative">
+              <button
+                id="mobile-projects-toggle"
+                class="w-full flex justify-between items-center py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+              >
+                <span>Projects</span>
+                <i class="fas fa-chevron-down text-xs transition-transform"></i>
+              </button>
+
+              <!-- Mobile Projects Submenu -->
+              <div id="mobile-projects-menu" class="hidden pl-6 mt-2 space-y-2">
+                <div class="mb-4">
+                  <h4 class="font-bold text-navy mb-2">Residential</h4>
+                  <ul class="space-y-1">
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Tulips Gold</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Windermere</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Springs</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="mb-4">
+                  <h4 class="font-bold text-navy mb-2">Commercial</h4>
+                  <ul class="space-y-1">
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Tower of Ascend</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Eco Tower</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="mb-4">
+                  <h4 class="font-bold text-navy mb-2">Industrial</h4>
+                  <ul class="space-y-1">
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Precision Park</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Industrial Edge</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="pt-2 border-t border-gray-200">
+                  <a
+                    href="projects.html"
+                    class="block py-2 px-4 text-purple font-medium rounded-lg hover:bg-purple/10 transition"
+                    >View All Projects</a
+                  >
+                </div>
+              </div>
+            </li>
+
+            <li>
+              <a
+                href="gallery.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Awards & Gallery</a
+              >
+            </li>
+            <li>
+              <a
+                href="career.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Career</a
+              >
+            </li>
+            <li>
+              <a
+                href="contact.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Mobile Menu Footer -->
+        <div class="p-4 border-t border-gray-200">
+          <div class="flex justify-center space-x-4 mb-4">
+            <a href="#" class="text-navy hover:text-purple"
+              ><i class="fab fa-facebook text-xl"></i
+            ></a>
+            <a href="#" class="text-navy hover:text-purple"
+              ><i class="fab fa-instagram text-xl"></i
+            ></a>
+            <a href="#" class="text-navy hover:text-purple"
+              ><i class="fab fa-linkedin text-xl"></i
+            ></a>
+          </div>
+          <div class="text-center text-sm text-gray-600">
+            <p>info@eliterealty.com</p>
+            <p>+91 98765 43210</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- Hero Section -->
+  <section class="relative h-96 bg-cover bg-center bg-no-repeat flex items-center justify-center" style="background-image: url('Images/proj1.jpeg');">
+    <div class="absolute inset-0 bg-black/60 z-0"></div>
+    <div class="text-center text-white relative z-10">
+      <h1 class="text-5xl md:text-6xl font-italiana font-bold text-cream font-bold mb-3">Our Projects</h1>
+      <p class="text-xl text-cream font-limelight">Building Excellence in Every Structure</p>
+    </div>
+  </section>
+
+  <!-- Filter Buttons -->
+  <!-- <div class="flex justify-center gap-4 my-12 flex-wrap">
+    <button class="filter-btn active" onclick="filterProjects('all')">All</button>
+    <button class="filter-btn" onclick="filterProjects('commercial')">Commercial</button>
+    <button class="filter-btn" onclick="filterProjects('residential')">Residential</button>
+    <button class="filter-btn" onclick="filterProjects('industrial')">Industrial</button>
+  </div> -->
+
+  <!-- Projects Grid - YOUR EXACT CARD LAYOUT -->
+  <section class="max-w-7xl mx-auto mt-5 px-4 pb-20">
+    <div id="projectGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Project 1 -->
+     <div class="project-card relative group" data-category="commercial" data-status="ongoing">
+  <img src="Images/project1.jpg" class="h-56 w-full object-cover rounded-xl group-hover:scale-[1.02] transition duration-300">
+  <span class="category-badge">Commercial</span>
+  
+  <div class="bg-white shadow-lg p-5 mx-4 -mt-8 relative rounded-lg">
+    <h2 class="text-lg font-semibold text-navy font-serif">Admin & Canteen Building</h2>
+    
+    <p class="text-gray-600 text-sm mt-1 font-nunito">
+      Modern office space with cafeteria and recreational areas.
+    </p>
+
+    <div class="mt-3 flex justify-between items-center">
+      <span class="status-badge status-ongoing">Ongoing</span>
+      <a href="#" class="text-purple font-semibold text-sm hover:text-navy transition">Explore</a>
+    </div>
+  </div>
+</div>
+
+
+      <!-- Project 2 -->
+      <div class="project-card relative group" data-category="commercial" data-status="completed">
+        <img src="Images/Project2.jpeg" class="h-56 w-full object-cover rounded-xl group-hover:scale-[1.02] transition duration-300">
+        <span class="category-badge">Commercial</span>
+        <div class="bg-white shadow-lg p-5 mx-4 -mt-8 relative rounded-lg">
+          <h2 class="text-lg font-semibold text-navy font-serif ">Hyundai Project </h2>
+          <p class="text-gray-600 text-sm mt-1 font-nunito">LEED-certified green office with solar power and smart systems.</p>
+          <div class="mt-3 flex justify-between items-center">
+            <span class="status-badge status-completed">Completed</span>
+            <a href="#" class="text-purple font-semibold text-sm hover:text-navy transition">Explore</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card relative group" data-category="residential" data-status="completed">
+        <img src="Images/Project3.jpeg" class="h-56 w-full object-cover rounded-xl group-hover:scale-[1.02] transition duration-300">
+        <span class="category-badge">Residential</span>
+        <div class="bg-white shadow-lg p-5 mx-4 -mt-8 relative rounded-lg">
+          <h2 class="text-lg font-semibold text-navy font-serif">Lodha</h2>
+          <p class="text-gray-600 text-sm mt-1 font-nunito">Luxury 4BHK homes with clubhouse and rooftop gardens.</p>
+          <div class="mt-3 flex justify-between items-center">
+            <span class="status-badge status-completed">Completed</span>
+            <a href="#" class="text-purple font-semibold text-sm hover:text-navy transition">Explore</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="project-card relative group" data-category="industrial" data-status="ongoing">
+        <img src="Images/industrial1.jpg" class="h-56 w-full object-cover rounded-xl group-hover:scale-[1.02] transition duration-300">
+        <span class="category-badge">Industrial</span>
+        <div class="bg-white shadow-lg p-5 mx-4 -mt-8 relative rounded-lg">
+          <h2 class="text-lg font-semibold text-navy font-italiana">Precision Park</h2>
+          <p class="text-gray-600 text-sm mt-1 font-nunito">100-acre industrial zone with logistics and plug-and-play units.</p>
+          <div class="mt-3 flex justify-between items-center">
+            <span class="status-badge status-ongoing">Ongoing</span>
+            <a href="#" class="text-purple font-semibold text-sm hover:text-navy transition">Explore</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="project-card relative group" data-category="residential" data-status="ongoing">
+        <img src="Images/residential2.jpg" class="h-56 w-full object-cover rounded-xl group-hover:scale-[1.02] transition duration-300">
+        <span class="category-badge">Residential</span>
+        <div class="bg-white shadow-lg p-5 mx-4 -mt-8 relative rounded-lg">
+          <h2 class="text-lg font-semibold text-navy font-italiana">Windermere</h2>
+          <p class="text-gray-600 text-sm mt-1 font-nunito">Lakeside villas with private docks and infinity pools.</p>
+          <div class="mt-3 flex justify-between items-center">
+            <span class="status-badge status-ongoing">Ongoing</span>
+            <a href="#" class="text-purple font-semibold text-sm hover:text-navy transition">Explore</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 6 -->
+      <div class="project-card relative group" data-category="industrial" data-status="completed">
+        <img src="Images/industrial2.jpg" class="h-56 w-full object-cover rounded-xl group-hover:scale-[1.02] transition duration-300">
+        <span class="category-badge">Industrial</span>
+        <div class="bg-white shadow-lg p-5 mx-4 -mt-8 relative rounded-lg">
+          <h2 class="text-lg font-semibold text-navy font-italiana">Industrial Edge</h2>
+          <p class="text-gray-600 text-sm mt-1 font-nunito">High-capacity manufacturing with robotic automation.</p>
+          <div class="mt-3 flex justify-between items-center">
+            <span class="status-badge status-completed">Completed</span>
+            <a href="#" class="text-purple font-semibold text-sm hover:text-navy transition">Explore</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative text-white py-10 overflow-hidden bg-gradient-to-b from-[#0A0F24] via-[#12306A] to-[#091526]">
+    <div class="container mx-auto px-4">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+        <div class="lg:col-span-1">
+          <div class="flex items-center mb-4">
+            <div class="w-50 h-20 rounded-lg flex items-center justify-center overflow-hidden">
+              <img src="Images/logowhite.png" alt="Logo" class="w-full h-full object-contain" />
+            </div>
+          </div>
+          <p class="text-gray-300 mb-4 text-sm leading-relaxed">Building dreams, creating communities, and delivering excellence in Industrial development.</p>
+          <div class="flex gap-2">
+            <a href="#" class="w-9 h-9 bg-[#111936] rounded-lg flex items-center justify-center hover:bg-amber-400 hover:text-black"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="w-9 h-9 bg-[#111936] rounded-lg flex items-center justify-center hover:bg-amber-400 hover:text-black"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="w-9 h-9 bg-[#111936] rounded-lg flex items-center justify-center hover:bg-amber-400 hover:text-black"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="w-9 h-9 bg-[#111936] rounded-lg flex items-center justify-center hover:bg-amber-400 hover:text-black"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1 grid grid-cols-2 gap-6">
+          <div>
+            <h3 class="text-md font-bold mb-3 text-white border-l-3 border-purple pl-2">Explore</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="index.html" class="text-gray-300 hover:text-gold">• Home</a></li>
+              <li><a href="about.html" class="text-gray-300 hover:text-gold">• About</a></li>
+              <li><a href="projects.html" class="text-gray-300 hover:text-gold">• Projects</a></li>
+              <li><a href="gallery.html" class="text-gray-300 hover:text-gold">• Gallery</a></li>
+              <li><a href="contact.html" class="text-gray-300 hover:text-gold">• Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-md font-bold mb-3 text-white border-l-3 border-purple pl-2">Services</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="text-gray-300 hover:text-gold">• Residential</a></li>
+              <li><a href="#" class="text-gray-300 hover:text-gold">• Commercial</a></li>
+              <li><a href="#" class="text-gray-300 hover:text-gold">• Property Mgmt</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1 bg-[#111936]/40 backdrop-blur-sm rounded-lg p-4 border border-white/10">
+          <h3 class="text-md font-semibold mb-3 text-white border-l-3 border-purple pl-2">Contact</h3>
+          <div class="space-y-3 text-sm text-gray-200">
+            <div class="flex items-center"><i class="fas fa-map-marker-alt mr-2 text-gold"></i> PUNE OFFICE C-803, AMAR BUSINESS ZONE, BANER, PUNE-411045</div>
+            <div class="flex items-center"><i class="fas fa-phone mr-2 text-gold"></i> +91 95495 43838</div>
+            <div class="flex items-center"><i class="fas fa-envelope mr-2 text-gold"></i> info@prospectabuildx.com</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1 bg-[#111936]/40 backdrop-blur-sm rounded-lg p-4 border border-white/10">
+          <h3 class="text-md font-semibold mb-3 text-white border-l-3 border-purple pl-2">Hours</h3>
+          <div class="text-sm space-y-1 text-gray-200">
+            <p class="flex justify-between">Mon - Fri <span class="text-gold font-medium">9AM - 6PM</span></p>
+            <p class="flex justify-between">Saturday <span class="text-gold font-medium">10AM - 4PM</span></p>
+            <p class="flex justify-between">Sunday <span class="text-red-200">Closed</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 flex flex-col md:flex-row justify-between text-xs text-gray-400">
+        <span>© 2025 Prospecta Build X. All rights reserved.</span>
+        <div class="flex gap-4 mt-2 md:mt-0">
+          <a href="#" class="hover:text-amber-400">Privacy</a>
+          <a href="#" class="hover:text-amber-400">Terms</a>
+          <a href="#" class="hover:text-amber-400">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Mobile Menu
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('active');
+    });
+    document.getElementById('close-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.remove('active');
+    });
+
+    // Mobile Projects Toggle
+    document.getElementById('mobile-projects-toggle').addEventListener('click', () => {
+      const menu = document.getElementById('mobile-projects-menu');
+      menu.classList.toggle('hidden');
+      const icon = document.querySelector('#mobile-projects-toggle i');
+      icon.classList.toggle('rotate-180');
+    });
+
+    // Filter Projects
+    function filterProjects(category) {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      cards.forEach(card => {
+        const cat = card.getAttribute('data-category');
+        if (category === 'all' || cat === category) {
+          card.style.display = 'block';
+          setTimeout(() => card.classList.add('visible'), 50);
+        } else {
+          card.style.display = 'none';
+          card.classList.remove('visible');
+        }
+      });
+    }
+
+
+    //======================project filters navbar=========================
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const filter = this.getAttribute("data-filter");
+          const section = this.closest("div").parentElement;
+          const list = section.querySelector(".project-list");
+          const items = list.querySelectorAll("li");
+
+          // Reset active states
+          section.querySelectorAll(".filter-btn").forEach((b) => {
+            b.classList.remove("bg-navy", "text-white");
+            b.classList.add("bg-gray-100", "text-navy");
+          });
+
+          // Set active button style
+          this.classList.add("bg-navy", "text-white");
+          this.classList.remove("bg-gray-100", "text-navy");
+
+          // Apply filter
+          items.forEach((item) => {
+            const type = item.getAttribute("data-type");
+            item.style.display =
+              filter === "all" || type === filter ? "flex" : "none";
+          });
+        });
+      });
+
+    // Navbar Dropdown Filters
+    document.querySelectorAll('#projects-mega-dropdown .filter-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const filter = this.getAttribute('data-filter');
+        const list = this.closest('div').querySelector('.project-list');
+        const items = list.querySelectorAll('li');
+
+        list.closest('div').querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-navy', 'text-white');
+          b.classList.add('bg-gray-100', 'text-navy');
+        });
+
+        this.classList.add('bg-navy', 'text-white');
+        this.classList.remove('bg-gray-100', 'text-navy');
+
+        items.forEach(item => {
+          const type = item.getAttribute('data-type');
+          item.style.display = (filter === 'all' || type === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Scroll Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.project-card').forEach((card, i) => {
+      setTimeout(() => observer.observe(card), i * 100);
+    });
+  </script>
+</body>
+</html>

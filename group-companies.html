@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prospecta BuildX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts Preconnect and Import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Italiana&family=Limelight&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts Preconnect and Import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- AOS CSS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Italiana&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: "#0C2B4E",
+              purple: "#2E5077",
+              cream: "#FFF2EF",
+              beige: "#F3EEEA",
+              gold: "#EFECE3",
+            },
+            fontFamily: {
+              italiana: ["Italiana", "serif"],
+              limelight: ["Limelight", "cursive"],
+              nunito: ["Nunito", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .mobile-menu {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+      }
+      .mobile-menu.active {
+        transform: translateX(0);
+      }
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+      }
+      .modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal img {
+        max-width: 90%;
+        max-height: 90%;
+        object-fit: contain;
+      }
+      .gallery-item {
+        cursor: pointer;
+        transition: transform 0.3s ease;
+      }
+      .gallery-item:hover {
+        transform: scale(1.05);
+      }
+
+      /* Custom styles for the carousel */
+      .carousel-container {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .carousel-track {
+        display: flex;
+        animation: scroll 40s linear infinite;
+      }
+
+      .carousel-track:hover {
+        animation-play-state: paused;
+      }
+
+      .carousel-card {
+        flex: 0 0 auto;
+        width: 320px;
+        margin-right: 24px;
+      }
+
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(calc(-320px * 9));
+        }
+      }
+
+      /* Dots navigation */
+      .dot {
+        transition: all 0.3s ease;
+      }
+
+      .dot.active {
+        background-color: #0c2b4e;
+        transform: scale(1.2);
+      }
+
+      /* Mobile responsiveness */
+      @media (max-width: 768px) {
+        .carousel-card {
+          width: 280px;
+        }
+
+        @keyframes scroll {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(calc(-280px * 9));
+          }
+        }
+      }
+
+
+      /*group overview*/
+      .stats-box {
+  background: white;
+  padding: 26px;
+  border-radius: 14px;
+  text-align: center;
+  border: 1px solid #e8eef7;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.stats-box::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  top: 0;
+  left: 0;
+  background: linear-gradient(90deg, #3b82f6, #93c5fd);
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.stats-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(59,130,246,0.12);
+  border-color: #d0e2ff;
+}
+
+.stats-box:hover::before {
+  opacity: 1;
+}
+
+.stats-box h3 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0C2B4E;
+  margin-bottom: 2px;
+}
+
+.stats-box p {
+  font-size: 15px;
+  color: #4b566b;
+  font-weight: 500;
+}
+
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-br from-white via-[#f5fbff] to-[#e6f4ff] min-h-screen"
+  >
+    <!-- Top Header -->
+    <div class="bg-navy text-white py-2 px-4">
+      <div class="container mx-auto flex justify-between items-center text-sm">
+        <div class="flex space-x-4">
+          <span><i class="fas fa-envelope mr-2"></i>info@prospectabuildx.com</span>
+          <span><i class="fas fa-phone mr-2"></i>+91 9549543838</span>
+        </div>
+        <div class="flex space-x-3">
+          <a href="#" class="hover:text-gold"
+            ><i class="fab fa-facebook"></i
+          ></a>
+          <a href="#" class="hover:text-gold"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a href="#" class="hover:text-gold"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center py-3">
+          <!-- Logo -->
+          <a href="index.html" class="flex items-center space-x-2">
+            <img
+              src="Images/prospecta buildx Logo.jpg"
+              alt="Prospecta BuildX Logo"
+              class="h-20 w-auto object-contain transition-all duration-300 hover:scale-105 -my-2"
+            />
+          </a>
+
+          <!-- Desktop Menu -->
+          <div class="hidden lg:flex space-x-8 items-center relative">
+            <a href="index.html" class="text-navy hover:text-purple font-medium"
+              >Home</a
+            >
+            <a href="about.html" class="text-navy hover:text-purple font-medium"
+              >About</a
+            >
+            <!-- Projects Dropdown -->
+            <div class="relative group" id="projects-dropdown">
+              <a
+                href="projects.html"
+                class="text-navy hover:text-purple font-medium flex items-center"
+              >
+                Projects
+                <i
+                  class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"
+                ></i>
+              </a>
+
+              <!-- Compact Mega Dropdown -->
+              <div
+                id="projects-mega-dropdown"
+                class="absolute top-full mt-1 w-[70vw] max-w-[800px] bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-out translate-y-[-8px] z-50 overflow-hidden left-1/2 -translate-x-1/2"
+              >
+                <div class="container mx-auto px-4 py-3">
+                  <div class="grid grid-cols-2 gap-4">
+                    <!-- Commercial -->
+                    <div>
+                      <div class="flex items-center mb-2">
+                        <img
+                          src="Images/nav1.jpg"
+                          class="w-10 h-10 rounded-md object-cover mr-2"
+                          alt="Commercial"
+                        />
+                        <h3
+                          class="text-sm font-bold text-navy uppercase tracking-wide"
+                        >
+                          Commercial
+                        </h3>
+                      </div>
+
+                      <!-- ✅ FILTER FIXED (added data-filter) -->
+                      <div class="flex space-x-2 mb-2 text-[11px]">
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-navy text-white"
+                          data-filter="ongoing"
+                        >
+                          Ongoing
+                        </button>
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-gray-100 text-navy"
+                          data-filter="completed"
+                        >
+                          Completed
+                        </button>
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-gray-100 text-navy"
+                          data-filter="all"
+                        >
+                          All
+                        </button>
+                      </div>
+
+                      <!-- ✅ GAP REDUCED between title and status -->
+                      <ul class="space-y-1 text-xs project-list">
+                        <li
+                          class="flex items-center justify-between text-navy hover:text-purple transition"
+                          data-type="ongoing"
+                        >
+                          <span class="pr-1">Tower of Ascend</span>
+                          <span
+                            class="text-[9px] bg-purple/10 text-purple px-1 py-0.5 rounded-full"
+                            >Ongoing</span
+                          >
+                        </li>
+
+                        <li
+                          class="flex items-center justify-between text-navy hover:text-purple transition"
+                          data-type="completed"
+                        >
+                          <span class="pr-1">Eco Tower</span>
+                          <span
+                            class="text-[9px] bg-green-100 text-green-700 px-1 py-0.5 rounded-full"
+                            >Completed</span
+                          >
+                        </li>
+                      </ul>
+                    </div>
+
+                    <!-- Industrial -->
+                    <div class="border-l border-gray-200 pl-4">
+                      <div class="flex items-center mb-2">
+                        <img
+                          src="Images/nav2.jpg"
+                          class="w-10 h-10 rounded-md object-cover mr-2"
+                          alt="Industrial"
+                        />
+                        <h3
+                          class="text-sm font-bold text-navy uppercase tracking-wide"
+                        >
+                          Industrial
+                        </h3>
+                      </div>
+
+                      <!-- ✅ FILTER FIXED -->
+                      <div class="flex space-x-2 mb-2 text-[11px]">
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-navy text-white"
+                          data-filter="ongoing"
+                        >
+                          Ongoing
+                        </button>
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-gray-100 text-navy"
+                          data-filter="completed"
+                        >
+                          Completed
+                        </button>
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-gray-100 text-navy"
+                          data-filter="all"
+                        >
+                          All
+                        </button>
+                      </div>
+
+                      <!-- ✅ GAP REDUCED -->
+                      <ul class="space-y-1 text-xs project-list">
+                        <li
+                          class="flex items-center justify-between text-navy hover:text-purple transition"
+                          data-type="ongoing"
+                        >
+                          <span class="pr-1">Precision Park</span>
+                          <span
+                            class="text-[9px] bg-purple/10 text-purple px-1 py-0.5 rounded-full"
+                            >Ongoing</span
+                          >
+                        </li>
+
+                        <li
+                          class="flex items-center justify-between text-navy hover:text-purple transition"
+                          data-type="completed"
+                        >
+                          <span class="pr-1">Industrial Edge</span>
+                          <span
+                            class="text-[9px] bg-green-100 text-green-700 px-1 py-0.5 rounded-full"
+                            >Completed</span
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- View All -->
+                  <div class="mt-3 pt-2 border-t border-gray-200 text-center">
+                    <a
+                      href="projects.html"
+                      class="inline-flex items-center text-purple font-medium hover:text-navy transition text-xs"
+                    >
+                      View All Projects
+                      <i class="fas fa-arrow-right ml-1 text-[10px]"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="group-companies.html"
+              class="text-navy hover:text-purple font-medium"
+              >Group of Companies</a
+            >
+            <a
+              href="gallery.html"
+              class="text-navy hover:text-purple font-medium"
+              >Awards & Gallery</a
+            >
+            <a
+              href="career.html"
+              class="text-navy hover:text-purple font-medium"
+              >Career</a
+            >
+            <a
+              href="contact.html"
+              class="text-navy hover:text-purple font-medium"
+              >Contact</a
+            >
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button class="lg:hidden text-navy" id="mobile-menu-btn">
+            <i class="fas fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobile-menu"
+      class="mobile-menu fixed inset-0 z-50 bg-white lg:hidden"
+    >
+      <div class="flex flex-col h-full">
+        <!-- Mobile Menu Header -->
+        <div
+          class="flex justify-between items-center p-4 border-b border-gray-200"
+        >
+          <a href="index.html" class="flex items-center space-x-2">
+            <img
+              src="Images/prospecta buildx Logo.jpg"
+              alt="Prospecta BuildX Logo"
+              class="h-16 w-auto object-contain"
+            />
+          </a>
+          <button id="close-menu-btn" class="text-navy p-2">
+            <i class="fas fa-times text-2xl"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Items -->
+        <div class="flex-1 overflow-y-auto py-4 px-4">
+          <ul class="space-y-2">
+            <li>
+              <a
+                href="index.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="about.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >About</a
+              >
+            </li>
+            <li>
+              <a
+                href="group-companies.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Group of Companies</a
+              >
+            </li>
+
+            <!-- Mobile Projects Dropdown -->
+            <li class="relative">
+              <button
+                id="mobile-projects-toggle"
+                class="w-full flex justify-between items-center py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+              >
+                <span>Projects</span>
+                <i class="fas fa-chevron-down text-xs transition-transform"></i>
+              </button>
+
+              <!-- Mobile Projects Submenu -->
+              <div id="mobile-projects-menu" class="hidden pl-6 mt-2 space-y-2">
+                <div class="mb-4">
+                  <h4 class="font-bold text-navy mb-2">Residential</h4>
+                  <ul class="space-y-1">
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Tulips Gold</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Windermere</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Springs</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="mb-4">
+                  <h4 class="font-bold text-navy mb-2">Commercial</h4>
+                  <ul class="space-y-1">
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Tower of Ascend</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Eco Tower</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="mb-4">
+                  <h4 class="font-bold text-navy mb-2">Industrial</h4>
+                  <ul class="space-y-1">
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Precision Park</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Industrial Edge</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="pt-2 border-t border-gray-200">
+                  <a
+                    href="projects.html"
+                    class="block py-2 px-4 text-purple font-medium rounded-lg hover:bg-purple/10 transition"
+                    >View All Projects</a
+                  >
+                </div>
+              </div>
+            </li>
+
+            <li>
+              <a
+                href="gallery.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Awards & Gallery</a
+              >
+            </li>
+            <li>
+              <a
+                href="career.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Career</a
+              >
+            </li>
+            <li>
+              <a
+                href="contact.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Mobile Menu Footer -->
+        <div class="p-4 border-t border-gray-200">
+          <div class="flex justify-center space-x-4 mb-4">
+            <a href="#" class="text-navy hover:text-purple"
+              ><i class="fab fa-facebook text-xl"></i
+            ></a>
+            <a href="#" class="text-navy hover:text-purple"
+              ><i class="fab fa-instagram text-xl"></i
+            ></a>
+            <a href="#" class="text-navy hover:text-purple"
+              ><i class="fab fa-linkedin text-xl"></i
+            ></a>
+          </div>
+          <div class="text-center text-sm text-gray-600">
+            <p>info@eliterealty.com</p>
+            <p>+91 98765 43210</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <section
+      class="relative mx-4 md:mx-8 lg:mx-16 my-6 overflow-hidden rounded-3xl"
+    >
+      <!-- Gradient Background -->
+      <div class="absolute inset-0 bg-gradient-to-r from-navy to-purple"></div>
+
+      <!-- Optional Subtle Texture Overlay -->
+      <div class="absolute inset-0 opacity-10 pointer-events-none">
+        <div
+          class="h-full w-full"
+          style="
+            background-image: url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%220.4%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+          "
+        ></div>
+      </div>
+
+      <!-- Content -->
+      <div
+        class="relative z-10 flex flex-col items-center justify-center text-center text-white px-6 py-14 md:py-16 lg:py-20"
+      >
+        <h1
+          class="text-3xl md:text-4xl lg:text-5xl font-bold mb-3 font-serif leading-tight drop-shadow-lg"
+        >
+          Group of Companies
+        </h1>
+        <p class="text-base md:text-lg lg:text-md max-w-2xl mx-auto opacity-95">
+          Diversified Excellence Across Industries
+        </p>
+      </div>
+
+      <!-- Decorative Bottom Wave (Cream Color) -->
+      <div class="absolute bottom-0 left-0 right-0 pointer-events-none">
+        <svg
+          viewBox="0 0 1440 100"
+          class="w-full h-14"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient
+              id="lightBlueWave2"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="0%"
+            >
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#e8f7ff" />
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#lightBlueWave2)"
+            d="M0,0 C320,60 1120,60 1440,0 L1440,100 L0,100 Z"
+          ></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Group Companies Carousel Section -->
+    <!-- Auto Scrolling Marquee CSS -->
+    <style>
+      @keyframes scrollX {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .marquee-container {
+        overflow: hidden;
+        white-space: nowrap;
+        width: 100%;
+        position: relative;
+      }
+
+      .marquee-track {
+        display: flex;
+        gap: 20px;
+        width: max-content;
+        animation: scrollX 20s linear infinite;
+      }
+
+      .marquee-card {
+        min-width: 320px;
+        max-width: 320px;
+        background: white;
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between; /* keeps button at bottom */
+        height: 380px; /* 🔥 Reduced height */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.07);
+        transition: 0.3s;
+        overflow: hidden; /* ✅ prevents content overflow */
+      }
+
+      .marquee-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .marquee-container:hover .marquee-track {
+        animation-play-state: paused;
+      }
+    </style>
+
+    <section
+      class="relative py-16 bg-cover bg-center"
+      style="background-image: url('Images/projectbg.jpg')"
+    >
+      <div class="absolute inset-0 bg-white/70"></div>
+
+      <div class="container mx-auto px-4 relative z-10">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-bold font-serif text-[#0C2B4E] mb-3">
+            Our Group of Ventures
+          </h2>
+          <p class="text-gray-700 max-w-xl mx-auto">
+            Delivering excellence across real-estate, technology, finance and
+            business solutions.
+          </p>
+        </div>
+
+        <!-- MARQUEE SLIDER -->
+        <div class="marquee-container">
+          <div class="marquee-track">
+            <!-- CARD 1 -->
+            <div class="marquee-card border border-2 border-navy p-4">
+              <div class="flex justify-center mb-3">
+                <img src="Images/v21 realityplus.png" class="h-12" />
+              </div>
+
+              <p class="text-center text-xs font-bold text-purple">
+                KPRBSK Realtors Pvt. Ltd.
+              </p>
+
+              <ul class="mt-5 space-y-2 text-sm text-gray-700">
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >currency_rupee</span
+                  >
+                  ₹ 2150 Cr+ GTV
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >group</span
+                  >
+                  3500+ Bookings
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >real_estate_agent</span
+                  >
+                  Real Estate Sales
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >apartment</span
+                  >
+                  JV/JD/DM Structure
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >account_balance</span
+                  >
+                  Project Funding
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >warehouse</span
+                  >
+                  Commercial Leasing
+                </li>
+              </ul>
+
+              <div class="text-center mt-5">
+                <a
+                  href="https://v21realty.com"
+                  target="_blank"
+                  class="px-4 py-2 text-sm rounded-lg bg-[#0C2B4E] text-white hover:opacity-90 inline-block"
+                >
+                  View Website
+                </a>
+              </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="marquee-card border border-2 border-navy">
+              <div class="flex justify-center mb-4">
+                <img src="Images/salesmax.png" class="h-14" />
+              </div>
+              <!-- <h3 class="text-center font-bold text-xl text-[#0C2B4E]">SALEMAX PLUS</h3> -->
+              <p class="text-center text-sm font-bold text-purple">
+                Salemax Plus Techno Pvt. Ltd.
+              </p>
+              <ul class="mt-5 space-y-2 text-sm text-gray-700">
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >folder_open</span
+                  >
+                  10+ Projects
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >inventory_2</span
+                  >
+                  1200+ Cr Inventory
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >trending_up</span
+                  >
+                  Real Estate Sales Acceleration
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >campaign</span
+                  >
+                  Marketing Strategy
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >branding_watermark</span
+                  >
+                  Brand Development
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >hub</span
+                  >
+                  CRM & Technology
+                </li>
+              </ul>
+
+              <div class="text-center mt-6">
+                <a
+                  href="https://salemaxplus.com"
+                  target="_blank"
+                  class="px-5 py-2 rounded-lg bg-[#0C2B4E] text-white hover:opacity-90 inline-block"
+                >
+                  View Website
+                </a>
+              </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div
+              class="marquee-card border-2 border-[#0C2B4E] p-5 rounded-xl bg-white w-[320px]"
+            >
+              <div class="flex justify-center mb-3">
+                <img src="Images/v21 landmarks.png" class="h-14" />
+              </div>
+
+              <p class="text-center text-sm font-bold text-gray-600 mb-2">
+                V21 Landmarks Pvt. Ltd.
+              </p>
+
+              <ul class="mt-3 space-y-2 text-[13px] text-gray-700 break-words">
+                <li class="flex items-start gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px] mt-[2px]"
+                    >construction</span
+                  >
+                  3 Mn SQ.FT of Under Development Works<br />
+                  With Strategic Partner
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >home_work</span
+                  >
+                  Residential Developments
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >business</span
+                  >
+                  Commercial Developments
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >handshake</span
+                  >
+                  JV / JM / DM Partner
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >autorenew</span
+                  >
+                  Redevelopments
+                </li>
+              </ul>
+
+              <div class="text-center mt-4">
+                <a
+                  href="https://v21landmarks.com"
+                  target="_blank"
+                  class="px-4 py-2 rounded-lg bg-[#0C2B4E] text-white text-sm hover:opacity-90 inline-block"
+                >
+                  View Website
+                </a>
+              </div>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="marquee-card border border-2 border-navy">
+              <div class="flex justify-center mb-4">
+                <img src="Images/V21-Capital.png" class="h-14" />
+              </div>
+              <!-- <h3 class="text-center font-bold text-xl text-[#0C2B4E]">V21 Capital Advisors Pvt. Ltd.</h3> -->
+              <p class="text-center text-sm font-bold text-gray-500">
+                V21 Capital Advisors Pvt. Ltd.
+              </p>
+              <ul class="mt-5 space-y-3 text-sm text-gray-700">
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined">handshake</span>
+                  Alliances with AIFs, NBFCs & Banks
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined">verified</span>
+                  The Ultimate Funding Partner
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined"
+                    >real_estate_agent</span
+                  >
+                  Real Estate & Infra Funding Partner
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined">account_balance</span>
+                  Debt & Equity Fundings
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined">construction</span>
+                  Construction Funding
+                </li>
+              </ul>
+
+              <div class="text-center mt-6">
+                <a
+                  href="https://eliteconstruction.com"
+                  target="_blank"
+                  class="px-5 py-2 rounded-lg bg-[#0C2B4E] text-white hover:opacity-90 inline-block"
+                >
+                  View Website
+                </a>
+              </div>
+            </div>
+
+            <!-- CARD 5 -->
+            <div class="marquee-card border border-2 border-navy">
+              <div class="flex justify-center mb-4">
+                <img src="Images/cimsme.png" class="h-14" />
+              </div>
+              <!-- <h3 class="text-center font-bold text-xl text-[#0C2B4E]">
+                ELITE HOSPITALITY
+              </h3> -->
+              <p class="text-center text-sm font-bold text-gray-500">
+                Chamber of Indian Micro,Small,<br />Medium Enterprises
+              </p>
+              <ul class="mt-5 space-y-2 text-sm text-gray-700">
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-purple"
+                    >account_balance_wallet</span
+                  >
+                  Loan & Funding Guidance,<br />
+                  Growth Mentorship
+                </li>
+
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-purple"
+                    >business_center</span
+                  >
+                  Consultancy on MSME Issues
+                </li>
+
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-purple"
+                    >campaign</span
+                  >
+                  Update on Govt Schemes
+                </li>
+
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-purple"
+                    >handshake</span
+                  >
+                  MOUs Signed with 15+ Leading<br />
+                  Indian Banks
+                </li>
+              </ul>
+
+              <div class="text-center mt-6">
+                <a
+                  href="https://elitehospitality.com"
+                  target="_blank"
+                  class="px-5 py-2 rounded-lg bg-[#0C2B4E] text-white hover:opacity-90 inline-block"
+                >
+                  View Website
+                </a>
+              </div>
+            </div>
+
+            <!--CARD 6-->
+            <div class="marquee-card border border-2 border-navy">
+              <div class="flex justify-center mb-4">
+                <img src="Images/logo.png" class="h-14" />
+              </div>
+              <!-- <h3 class="text-center font-bold text-xl text-[#0C2B4E]">
+                ELITE HOSPITALITY
+              </h3> -->
+              <p class="text-center text-sm font-bold text-gray-500">
+                Prospecta BuildX Pvt. Ltd.
+              </p>
+              <ul class="mt-5 space-y-2 text-sm text-gray-700">
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-purple"
+                    >engineering</span
+                  >
+                  EPC Construction Company & <br />Infra Company
+                </li>
+
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-purple"
+                    >warehouse</span
+                  >
+                  Industrial & Warehouse Construction
+                </li>
+
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-purple"
+                    >landscape</span
+                  >
+                  Land Grading and Development
+                </li>
+
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-purple"
+                    >apartment</span
+                  >
+                  Residential & Commercial Construction
+                </li>
+              </ul>
+
+              <div class="text-center mt-6">
+                <a
+                  href="https://elitehospitality.com"
+                  target="_blank"
+                  class="px-5 py-2 rounded-lg bg-[#0C2B4E] text-white hover:opacity-90 inline-block"
+                >
+                  View Website
+                </a>
+              </div>
+            </div>
+
+            <!-- ✅ DUPLICATED FOR INFINITE SCROLL -->
+            <!-- CARD 1 -->
+            <div class="marquee-card border border-2 border-navy p-4">
+              <div class="flex justify-center mb-3">
+                <img src="Images/v21 realityplus.png" class="h-12" />
+              </div>
+
+              <p class="text-center text-xs font-bold text-purple">
+                KPRBSK Realtors Pvt. Ltd.
+              </p>
+
+              <ul class="mt-5 space-y-2 text-sm text-gray-700">
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >currency_rupee</span
+                  >
+                  ₹ 2150 Cr+ GTV
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >group</span
+                  >
+                  3500+ Bookings
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >real_estate_agent</span
+                  >
+                  Real Estate Sales
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >apartment</span
+                  >
+                  JV/JD/DM Structure
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >account_balance</span
+                  >
+                  Project Funding
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >warehouse</span
+                  >
+                  Commercial Leasing
+                </li>
+              </ul>
+
+              <div class="text-center mt-5">
+                <a
+                  href="https://v21realty.com"
+                  target="_blank"
+                  class="px-4 py-2 text-sm rounded-lg bg-[#0C2B4E] text-white hover:opacity-90 inline-block"
+                >
+                  View Website
+                </a>
+              </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="marquee-card border border-2 border-navy">
+              <div class="flex justify-center mb-4">
+                <img src="Images/salesmax.png" class="h-14" />
+              </div>
+              <!-- <h3 class="text-center font-bold text-xl text-[#0C2B4E]">SALEMAX PLUS</h3> -->
+              <p class="text-center text-sm font-bold text-purple">
+                Salemax Plus Techno Pvt. Ltd.
+              </p>
+              <ul class="mt-5 space-y-2 text-sm text-gray-700">
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >folder_open</span
+                  >
+                  10+ Projects
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >inventory_2</span
+                  >
+                  1200+ Cr Inventory
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >trending_up</span
+                  >
+                  Real Estate Sales Acceleration
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >campaign</span
+                  >
+                  Marketing Strategy
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >branding_watermark</span
+                  >
+                  Brand Development
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >hub</span
+                  >
+                  CRM & Technology
+                </li>
+              </ul>
+
+              <div class="text-center mt-6">
+                <a
+                  href="https://salemaxplus.com"
+                  target="_blank"
+                  class="px-5 py-2 rounded-lg bg-[#0C2B4E] text-white hover:opacity-90 inline-block"
+                >
+                  View Website
+                </a>
+              </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div
+              class="marquee-card border-2 border-[#0C2B4E] p-5 rounded-xl bg-white w-[320px]"
+            >
+              <div class="flex justify-center mb-3">
+                <img src="Images/v21 landmarks.png" class="h-14" />
+              </div>
+
+              <p class="text-center text-sm font-bold text-gray-600 mb-2">
+                V21 Landmarks Pvt. Ltd.
+              </p>
+
+              <ul class="mt-3 space-y-2 text-[13px] text-gray-700 break-words">
+                <li class="flex items-start gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px] mt-[2px]"
+                    >construction</span
+                  >
+                  3 Mn SQ.FT of Under Development Works<br />
+                  With Strategic Partner
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >home_work</span
+                  >
+                  Residential Developments
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >business</span
+                  >
+                  Commercial Developments
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >handshake</span
+                  >
+                  JV / JM / DM Partner
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-purple text-[16px]"
+                    >autorenew</span
+                  >
+                  Redevelopments
+                </li>
+              </ul>
+
+              <div class="text-center mt-4">
+                <a
+                  href="https://v21landmarks.com"
+                  target="_blank"
+                  class="px-4 py-2 rounded-lg bg-[#0C2B4E] text-white text-sm hover:opacity-90 inline-block"
+                >
+                  View Website
+                </a>
+              </div>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="marquee-card border border-2 border-navy">
+              <div class="flex justify-center mb-4">
+                <img src="Images/V21-Capital.png" class="h-14" />
+              </div>
+              <!-- <h3 class="text-center font-bold text-xl text-[#0C2B4E]">V21 Capital Advisors Pvt. Ltd.</h3> -->
+              <p class="text-center text-sm font-bold text-gray-500">
+                V21 Capital Advisors Pvt. Ltd.
+              </p>
+              <ul class="mt-5 space-y-3 text-sm text-gray-700">
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined">handshake</span>
+                  Strategic Alliance with AIFs, NBFCs<br />
+                  & Banks
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined">verified</span>
+                  The Ultimate Funding Partner
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined"
+                    >real_estate_agent</span
+                  >
+                  Real Estate & Infra Funding Partner
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined">account_balance</span>
+                  Debt & Equity Fundings
+                </li>
+
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined">construction</span>
+                  Construction Funding
+                </li>
+              </ul>
+
+              <div class="text-center mt-6">
+                <a
+                  href="https://eliteconstruction.com"
+                  target="_blank"
+                  class="px-5 py-2 rounded-lg bg-[#0C2B4E] text-white hover:opacity-90 inline-block"
+                >
+                  View Website
+                </a>
+              </div>
+            </div>
+
+            <!-- CARD 5 -->
+            <div class="marquee-card border border-2 border-navy">
+              <div class="flex justify-center mb-4">
+                <img src="Images/cimsme.png" class="h-14" />
+              </div>
+              <!-- <h3 class="text-center font-bold text-xl text-[#0C2B4E]">
+                ELITE HOSPITALITY
+              </h3> -->
+              <p class="text-center text-sm font-bold text-gray-500">
+                Chamber of Indian Micro,Small,<br />Medium Enterprises
+              </p>
+              <ul class="mt-5 space-y-2 text-sm text-gray-700">
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-purple"
+                    >account_balance_wallet</span
+                  >
+                  Loan & Funding Guidance,<br />
+                  Growth Mentorship
+                </li>
+
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-purple"
+                    >business_center</span
+                  >
+                  Consultancy on MSME Issues
+                </li>
+
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-purple"
+                    >campaign</span
+                  >
+                  Update on Govt Schemes
+                </li>
+
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-purple"
+                    >handshake</span
+                  >
+                  MOUs Signed with 15+ Leading<br />
+                  Indian Banks
+                </li>
+              </ul>
+
+              <div class="text-center mt-6">
+                <a
+                  href="https://elitehospitality.com"
+                  target="_blank"
+                  class="px-5 py-2 rounded-lg bg-[#0C2B4E] text-white hover:opacity-90 inline-block"
+                >
+                  View Website
+                </a>
+              </div>
+            </div>
+
+            <!--CARD 6-->
+            <div class="marquee-card border border-2 border-navy">
+              <div class="flex justify-center mb-4">
+                <img src="Images/logo.png" class="h-14" />
+              </div>
+              <!-- <h3 class="text-center font-bold text-xl text-[#0C2B4E]">
+                ELITE HOSPITALITY
+              </h3> -->
+              <p class="text-center text-sm font-bold text-gray-500">
+                Prospecta BuildX Pvt. Ltd.
+              </p>
+              <ul class="mt-5 space-y-2 text-sm text-gray-700">
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-purple"
+                    >engineering</span
+                  >
+                  EPC Construction Company & <br />Infra Company
+                </li>
+
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-purple"
+                    >warehouse</span
+                  >
+                  Industrial & Warehouse Construction
+                </li>
+
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-purple"
+                    >landscape</span
+                  >
+                  Land Grading and Development
+                </li>
+
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-purple"
+                    >apartment</span
+                  >
+                  Residential & Commercial Construction
+                </li>
+              </ul>
+
+              <div class="text-center mt-6">
+                <a
+                  href="https://elitehospitality.com"
+                  target="_blank"
+                  class="px-5 py-2 rounded-lg bg-[#0C2B4E] text-white hover:opacity-90 inline-block"
+                >
+                  View Website
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTIONAL: DRAG TO SCROLL SCRIPT -->
+    <script>
+      const slider = document.getElementById("scrollContainer");
+      let isDown = false;
+      let startX;
+      let scrollLeft;
+
+      slider.addEventListener("mousedown", (e) => {
+        isDown = true;
+        slider.classList.add("active");
+        startX = e.pageX - slider.offsetLeft;
+        scrollLeft = slider.scrollLeft;
+      });
+
+      slider.addEventListener("mouseleave", () => (isDown = false));
+      slider.addEventListener("mouseup", () => (isDown = false));
+
+      slider.addEventListener("mousemove", (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - slider.offsetLeft;
+        const walk = (x - startX) * 2;
+        slider.scrollLeft = scrollLeft - walk;
+      });
+    </script>
+
+    <!-- Group Overview -->
+<section class="py-20 bg-[#f7faff]">
+  <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-14 items-center">
+
+    <!-- LEFT TEXT -->
+    <div data-aos="fade-right">
+      <span class="text-purple text-sm font-semibold tracking-widest uppercase">About the Group</span>
+      <h2 class="text-5xl font-serif font-extrabold text-[#0C2B4E] mt-2 leading-tight">
+        Building Legacies, <br class="hidden md:block"> Empowering Futures.
+      </h2>
+      <p class="text-gray-600 mt-4 text-lg leading-relaxed">
+        The Prospecta BuildX Group drives growth across industries with innovation, commitment,
+        and large-scale execution powered by a world-class vision.
+      </p>
+      <div class="mt-6 flex gap-4">
+        <div class="h-[4px] w-16 bg-blue-500 rounded"></div>
+        <div class="h-[4px] w-6 bg-blue-300 rounded"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT STATS -->
+    <div class="grid grid-cols-2 gap-6 font-serif" data-aos="fade-left">
+
+      <div class="stats-box">
+        <h3>25+</h3>
+        <p>Years of Excellence</p>
+      </div>
+
+      <div class="stats-box">
+        <h3>5000+</h3>
+        <p>Employees</p>
+      </div>
+
+      <div class="stats-box">
+        <h3>15+</h3>
+        <p>Cities Covered</p>
+      </div>
+
+      <div class="stats-box">
+        <h3>₹5000Cr+</h3>
+        <p>Annual Turnover</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- Footer -->
+     <footer class="relative text-white py-10 overflow-hidden bg-gradient-to-b from-[#0A0F24] via-[#12306A] to-[#091526]">
+    <div class="container mx-auto px-4">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+        <div class="lg:col-span-1">
+          <div class="flex items-center mb-4">
+            <div class="w-50 h-20 rounded-lg flex items-center justify-center overflow-hidden">
+              <img src="Images/logowhite.png" alt="Logo" class="w-full h-full object-contain" />
+            </div>
+          </div>
+          <p class="text-gray-300 mb-4 text-sm leading-relaxed">Building dreams, creating communities, and delivering excellence in Industrial development.</p>
+          <div class="flex gap-2">
+            <a href="#" class="w-9 h-9 bg-[#111936] rounded-lg flex items-center justify-center hover:bg-amber-400 hover:text-black"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="w-9 h-9 bg-[#111936] rounded-lg flex items-center justify-center hover:bg-amber-400 hover:text-black"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="w-9 h-9 bg-[#111936] rounded-lg flex items-center justify-center hover:bg-amber-400 hover:text-black"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="w-9 h-9 bg-[#111936] rounded-lg flex items-center justify-center hover:bg-amber-400 hover:text-black"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1 grid grid-cols-2 gap-6">
+          <div>
+            <h3 class="text-md font-bold mb-3 text-white border-l-3 border-purple pl-2">Explore</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="index.html" class="text-gray-300 hover:text-gold">• Home</a></li>
+              <li><a href="about.html" class="text-gray-300 hover:text-gold">• About</a></li>
+              <li><a href="projects.html" class="text-gray-300 hover:text-gold">• Projects</a></li>
+              <li><a href="gallery.html" class="text-gray-300 hover:text-gold">• Gallery</a></li>
+              <li><a href="contact.html" class="text-gray-300 hover:text-gold">• Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-md font-bold mb-3 text-white border-l-3 border-purple pl-2">Services</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="text-gray-300 hover:text-gold">• Residential</a></li>
+              <li><a href="#" class="text-gray-300 hover:text-gold">• Commercial</a></li>
+              <li><a href="#" class="text-gray-300 hover:text-gold">• Property Mgmt</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1 bg-[#111936]/40 backdrop-blur-sm rounded-lg p-4 border border-white/10">
+          <h3 class="text-md font-semibold mb-3 text-white border-l-3 border-purple pl-2">Contact</h3>
+          <div class="space-y-3 text-sm text-gray-200">
+            <div class="flex items-center"><i class="fas fa-map-marker-alt mr-2 text-gold"></i> PUNE OFFICE C-803, AMAR BUSINESS ZONE, BANER, PUNE-411045</div>
+            <div class="flex items-center"><i class="fas fa-phone mr-2 text-gold"></i> +91 95495 43838</div>
+            <div class="flex items-center"><i class="fas fa-envelope mr-2 text-gold"></i> info@prospectabuildx.com</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1 bg-[#111936]/40 backdrop-blur-sm rounded-lg p-4 border border-white/10">
+          <h3 class="text-md font-semibold mb-3 text-white border-l-3 border-purple pl-2">Hours</h3>
+          <div class="text-sm space-y-1 text-gray-200">
+            <p class="flex justify-between">Mon - Fri <span class="text-gold font-medium">9AM - 6PM</span></p>
+            <p class="flex justify-between">Saturday <span class="text-gold font-medium">10AM - 4PM</span></p>
+            <p class="flex justify-between">Sunday <span class="text-red-200">Closed</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 flex flex-col md:flex-row justify-between text-xs text-gray-400">
+        <span>© 2025 Prospecta Build X. All rights reserved.</span>
+        <div class="flex gap-4 mt-2 md:mt-0">
+          <a href="#" class="hover:text-amber-400">Privacy</a>
+          <a href="#" class="hover:text-amber-400">Terms</a>
+          <a href="#" class="hover:text-amber-400">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+<!-- AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000, // Animation duration in ms
+    once: true      // Whether animation should happen only once - true/false
+  });
+</script>
+
+    <script>
+      //======================project filters navbar=========================
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const filter = this.getAttribute("data-filter");
+          const section = this.closest("div").parentElement;
+          const list = section.querySelector(".project-list");
+          const items = list.querySelectorAll("li");
+
+          // Reset active states
+          section.querySelectorAll(".filter-btn").forEach((b) => {
+            b.classList.remove("bg-navy", "text-white");
+            b.classList.add("bg-gray-100", "text-navy");
+          });
+
+          // Set active button style
+          this.classList.add("bg-navy", "text-white");
+          this.classList.remove("bg-gray-100", "text-navy");
+
+          // Apply filter
+          items.forEach((item) => {
+            const type = item.getAttribute("data-type");
+            item.style.display =
+              filter === "all" || type === filter ? "flex" : "none";
+          });
+        });
+      });
+
+      // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+        
+      // Carousel Functionality
+      const carousel = document.getElementById("venturesCarousel");
+      const dots = document.querySelectorAll(".dot");
+      let currentIndex = 0;
+      const cardWidth = window.innerWidth <= 768 ? 280 : 320;
+      const totalCards = 9;
+
+      // Update dots based on current index
+      function updateDots(index) {
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("active", i === index);
+        });
+      }
+
+      // Scroll to specific card
+      function scrollToCard(index) {
+        currentIndex = index;
+        carousel.scrollLeft = index * cardWidth;
+        updateDots(index);
+      }
+
+      // Auto-scroll functionality
+      function autoScroll() {
+        currentIndex = (currentIndex + 1) % totalCards;
+        scrollToCard(currentIndex);
+      }
+
+      // Set up auto-scroll interval
+      let scrollInterval = setInterval(autoScroll, 4000);
+
+      // Pause auto-scroll on hover
+      carousel.addEventListener("mouseenter", () => {
+        clearInterval(scrollInterval);
+      });
+
+      carousel.addEventListener("mouseleave", () => {
+        scrollInterval = setInterval(autoScroll, 4000);
+      });
+
+      // Dot click functionality
+      dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+          scrollToCard(index);
+          // Reset auto-scroll interval
+          clearInterval(scrollInterval);
+          scrollInterval = setInterval(autoScroll, 4000);
+        });
+      });
+
+      // Handle scroll events to update dots
+      carousel.addEventListener("scroll", () => {
+        const scrollPosition = carousel.scrollLeft;
+        const newIndex = Math.round(scrollPosition / cardWidth);
+        if (newIndex !== currentIndex) {
+          currentIndex = newIndex;
+          updateDots(currentIndex);
+        }
+      });
+
+      // Handle window resize
+      window.addEventListener("resize", () => {
+        const newCardWidth = window.innerWidth <= 768 ? 280 : 320;
+        if (newCardWidth !== cardWidth) {
+          scrollToCard(currentIndex);
+        }
+      });
+    </script>
+  </body>
+</html>

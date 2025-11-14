@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prospecta BuildX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts Preconnect and Import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Italiana&family=Limelight&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts Preconnect and Import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Italiana&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: "#0C2B4E",
+              purple: "#2E5077",
+              cream: "#FFF2EF",
+              beige: "#F3EEEA",
+              gold: "#EFECE3",
+            },
+            fontFamily: {
+              italiana: ["Italiana", "serif"],
+              limelight: ["Limelight", "cursive"],
+              nunito: ["Nunito", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      .hero-slider {
+        background-size: cover;
+        background-position: center;
+        transition: all 0.5s ease-in-out;
+      }
+
+      .mobile-menu {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .mobile-menu.active {
+        transform: translateX(0);
+      }
+
+      .scroll-container {
+        animation: scroll 20s linear infinite;
+      }
+
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .dropdown-enter {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      .dropdown-enter-active {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.3s, transform 0.3s;
+      }
+
+      .dropdown-exit {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .dropdown-exit-active {
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.3s, transform 0.3s;
+      }
+    </style>
+  </head>
+
+  <body class="bg-gray-100">
+    <!-- Top Header -->
+    <div class="bg-navy text-white py-2 px-4">
+      <div class="container mx-auto flex justify-between items-center text-sm">
+        <div class="flex space-x-4">
+          <span><i class="fas fa-envelope mr-2"></i>info@prospectabuildx.com</span>
+          <span><i class="fas fa-phone mr-2"></i>+91 9549543838</span>
+        </div>
+        <div class="flex space-x-3">
+          <a href="#" class="hover:text-gold"
+            ><i class="fab fa-facebook"></i
+          ></a>
+          <a href="#" class="hover:text-gold"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a href="#" class="hover:text-gold"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center py-3">
+          <!-- Logo -->
+          <a href="index.html" class="flex items-center space-x-2">
+            <img
+              src="Images/prospecta buildx Logo.jpg"
+              alt="Prospecta BuildX Logo"
+              class="h-20 w-auto object-contain transition-all duration-300 hover:scale-105 -my-2"
+            />
+          </a>
+
+          <!-- Desktop Menu -->
+          <div class="hidden lg:flex space-x-8 items-center relative">
+            <a href="index.html" class="text-navy hover:text-purple font-medium"
+              >Home</a
+            >
+            <a href="about.html" class="text-navy hover:text-purple font-medium"
+              >About</a
+            >
+            <!-- Projects Dropdown -->
+            <div class="relative group" id="projects-dropdown">
+              <a
+                href="projects.html"
+                class="text-navy hover:text-purple font-medium flex items-center"
+              >
+                Projects
+                <i
+                  class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"
+                ></i>
+              </a>
+
+              <!-- Compact Mega Dropdown -->
+              <div
+                id="projects-mega-dropdown"
+                class="absolute top-full mt-1 w-[70vw] max-w-[800px] bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-out translate-y-[-8px] z-50 overflow-hidden left-1/2 -translate-x-1/2"
+              >
+                <div class="container mx-auto px-4 py-3">
+                  <div class="grid grid-cols-2 gap-4">
+                    <!-- Commercial -->
+                    <div>
+                      <div class="flex items-center mb-2">
+                        <img
+                          src="Images/nav1.jpg"
+                          class="w-10 h-10 rounded-md object-cover mr-2"
+                          alt="Commercial"
+                        />
+                        <h3
+                          class="text-sm font-bold text-navy uppercase tracking-wide"
+                        >
+                          Commercial
+                        </h3>
+                      </div>
+
+                      <!-- ✅ FILTER FIXED (added data-filter) -->
+                      <div class="flex space-x-2 mb-2 text-[11px]">
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-navy text-white"
+                          data-filter="ongoing"
+                        >
+                          Ongoing
+                        </button>
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-gray-100 text-navy"
+                          data-filter="completed"
+                        >
+                          Completed
+                        </button>
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-gray-100 text-navy"
+                          data-filter="all"
+                        >
+                          All
+                        </button>
+                      </div>
+
+                      <!-- ✅ GAP REDUCED between title and status -->
+                      <ul class="space-y-1 text-xs project-list">
+                        <li
+                          class="flex items-center justify-between text-navy hover:text-purple transition"
+                          data-type="ongoing"
+                        >
+                          <span class="pr-1">Tower of Ascend</span>
+                          <span
+                            class="text-[9px] bg-purple/10 text-purple px-1 py-0.5 rounded-full"
+                            >Ongoing</span
+                          >
+                        </li>
+
+                        <li
+                          class="flex items-center justify-between text-navy hover:text-purple transition"
+                          data-type="completed"
+                        >
+                          <span class="pr-1">Eco Tower</span>
+                          <span
+                            class="text-[9px] bg-green-100 text-green-700 px-1 py-0.5 rounded-full"
+                            >Completed</span
+                          >
+                        </li>
+                      </ul>
+                    </div>
+
+                    <!-- Industrial -->
+                    <div class="border-l border-gray-200 pl-4">
+                      <div class="flex items-center mb-2">
+                        <img
+                          src="Images/nav2.jpg"
+                          class="w-10 h-10 rounded-md object-cover mr-2"
+                          alt="Industrial"
+                        />
+                        <h3
+                          class="text-sm font-bold text-navy uppercase tracking-wide"
+                        >
+                          Industrial
+                        </h3>
+                      </div>
+
+                      <!-- ✅ FILTER FIXED -->
+                      <div class="flex space-x-2 mb-2 text-[11px]">
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-navy text-white"
+                          data-filter="ongoing"
+                        >
+                          Ongoing
+                        </button>
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-gray-100 text-navy"
+                          data-filter="completed"
+                        >
+                          Completed
+                        </button>
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-gray-100 text-navy"
+                          data-filter="all"
+                        >
+                          All
+                        </button>
+                      </div>
+
+                      <!-- ✅ GAP REDUCED -->
+                      <ul class="space-y-1 text-xs project-list">
+                        <li
+                          class="flex items-center justify-between text-navy hover:text-purple transition"
+                          data-type="ongoing"
+                        >
+                          <span class="pr-1">Precision Park</span>
+                          <span
+                            class="text-[9px] bg-purple/10 text-purple px-1 py-0.5 rounded-full"
+                            >Ongoing</span
+                          >
+                        </li>
+
+                        <li
+                          class="flex items-center justify-between text-navy hover:text-purple transition"
+                          data-type="completed"
+                        >
+                          <span class="pr-1">Industrial Edge</span>
+                          <span
+                            class="text-[9px] bg-green-100 text-green-700 px-1 py-0.5 rounded-full"
+                            >Completed</span
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- View All -->
+                  <div class="mt-3 pt-2 border-t border-gray-200 text-center">
+                    <a
+                      href="projects.html"
+                      class="inline-flex items-center text-purple font-medium hover:text-navy transition text-xs"
+                    >
+                      View All Projects
+                      <i class="fas fa-arrow-right ml-1 text-[10px]"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="group-companies.html"
+              class="text-navy hover:text-purple font-medium"
+              >Group of Companies</a
+            >
+            <a
+              href="gallery.html"
+              class="text-navy hover:text-purple font-medium"
+              >Awards & Gallery</a
+            >
+            <a
+              href="career.html"
+              class="text-navy hover:text-purple font-medium"
+              >Career</a
+            >
+            <a
+              href="contact.html"
+              class="text-navy hover:text-purple font-medium"
+              >Contact</a
+            >
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button class="lg:hidden text-navy" id="mobile-menu-btn">
+            <i class="fas fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobile-menu"
+      class="mobile-menu fixed inset-0 z-50 bg-white lg:hidden"
+    >
+      <div class="flex flex-col h-full">
+        <!-- Mobile Menu Header -->
+        <div
+          class="flex justify-between items-center p-4 border-b border-gray-200"
+        >
+          <a href="index.html" class="flex items-center space-x-2">
+            <img
+              src="Images/prospecta buildx Logo.jpg"
+              alt="Prospecta BuildX Logo"
+              class="h-16 w-auto object-contain"
+            />
+          </a>
+          <button id="close-menu-btn" class="text-navy p-2">
+            <i class="fas fa-times text-2xl"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Items -->
+        <div class="flex-1 overflow-y-auto py-4 px-4">
+          <ul class="space-y-2">
+            <li>
+              <a
+                href="index.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="about.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >About</a
+              >
+            </li>
+            <li>
+              <a
+                href="group-companies.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Group of Companies</a
+              >
+            </li>
+
+            <!-- Mobile Projects Dropdown -->
+            <li class="relative">
+              <button
+                id="mobile-projects-toggle"
+                class="w-full flex justify-between items-center py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+              >
+                <span>Projects</span>
+                <i class="fas fa-chevron-down text-xs transition-transform"></i>
+              </button>
+
+              <!-- Mobile Projects Submenu -->
+              <div id="mobile-projects-menu" class="hidden pl-6 mt-2 space-y-2">
+                <div class="mb-4">
+                  <h4 class="font-bold text-navy mb-2">Residential</h4>
+                  <ul class="space-y-1">
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Tulips Gold</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Windermere</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Springs</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="mb-4">
+                  <h4 class="font-bold text-navy mb-2">Commercial</h4>
+                  <ul class="space-y-1">
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Tower of Ascend</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Eco Tower</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="mb-4">
+                  <h4 class="font-bold text-navy mb-2">Industrial</h4>
+                  <ul class="space-y-1">
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Precision Park</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Industrial Edge</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="pt-2 border-t border-gray-200">
+                  <a
+                    href="projects.html"
+                    class="block py-2 px-4 text-purple font-medium rounded-lg hover:bg-purple/10 transition"
+                    >View All Projects</a
+                  >
+                </div>
+              </div>
+            </li>
+
+            <li>
+              <a
+                href="gallery.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Awards & Gallery</a
+              >
+            </li>
+            <li>
+              <a
+                href="career.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Career</a
+              >
+            </li>
+            <li>
+              <a
+                href="contact.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Mobile Menu Footer -->
+        <div class="p-4 border-t border-gray-200">
+          <div class="flex justify-center space-x-4 mb-4">
+            <a href="#" class="text-navy hover:text-purple"
+              ><i class="fab fa-facebook text-xl"></i
+            ></a>
+            <a href="#" class="text-navy hover:text-purple"
+              ><i class="fab fa-instagram text-xl"></i
+            ></a>
+            <a href="#" class="text-navy hover:text-purple"
+              ><i class="fab fa-linkedin text-xl"></i
+            ></a>
+          </div>
+          <div class="text-center text-sm text-gray-600">
+            <p>info@eliterealty.com</p>
+            <p>+91 98765 43210</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section
+      class="relative h-[95vh] flex items-center justify-center overflow-hidden rounded-[40px] mx-6 my-10 shadow-2xl"
+    >
+      <div
+        class="hero-slider absolute inset-0 overflow-hidden rounded-[40px]"
+        id="hero-slider"
+      >
+        <!-- Slide 1 (Video Background) -->
+        <div
+          class="slide relative w-full h-full opacity-100 transition-opacity duration-[1500ms] ease-in-out"
+        >
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            class="absolute inset-0 w-full h-full object-cover rounded-[40px]"
+          >
+            <source src="Images/banner1.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+
+          <!-- Overlay -->
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent rounded-[40px]"
+          ></div>
+
+          <!-- Centered Content -->
+          <div
+            class="relative z-10 flex flex-col items-center justify-center text-center text-white h-full px-8 animate-fadeInUp"
+          >
+            <p
+              class="text-gold font-semibold tracking-widest mb-3 uppercase text-lg"
+            >
+              Welcome to Prospecta Build X
+            </p>
+            <h1
+              class="text-3xl md:text-7xl font-italiana font-bold mb-6 leading-tight"
+            >
+              Building Dreams with<br />Precision and Excellence
+            </h1>
+            <p class="text-xs md:text-2xl mb-8 max-w-2xl">
+              We specialize in turning visions into reality with exceptional
+              craftsmanship and meticulous attention to detail.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+              <button
+                class="bg-gold hover:bg-white hover:text-black text-black font-semibold px-8 py-3 rounded-lg transition duration-300"
+              >
+                Get Started
+              </button>
+              <button
+                class="border border-white hover:bg-white hover:text-black text-white font-semibold px-8 py-3 rounded-lg transition duration-300"
+              >
+                View Projects
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div
+          class="slide absolute inset-0 w-full h-full opacity-0 transition-opacity duration-[1500ms] ease-in-out"
+        >
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            class="absolute inset-0 w-full h-full object-cover rounded-[40px]"
+          >
+            <source src="Images/banner2.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+
+          <!-- Overlay -->
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent rounded-[40px]"
+          ></div>
+
+          <div
+            class="relative z-10 flex flex-col items-center justify-center text-center text-white h-full px-8 animate-fadeInUp"
+          >
+            <p
+              class="text-gold font-semibold tracking-widest mb-3 uppercase text-lg"
+            >
+              Innovative Design
+            </p>
+            <h1
+              class="text-3xl md:text-7xl font-italiana font-bold mb-6 leading-tight"
+            >
+              Modern Architecture<br />for a Better Tomorrow
+            </h1>
+            <p class="text-xs md:text-2xl mb-8 max-w-2xl">
+              Innovative designs for contemporary living and sustainable growth.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+              <button
+                class="bg-gold hover:bg-white hover:text-black text-black font-semibold px-8 py-3 rounded-lg transition duration-300"
+              >
+                Get Started
+              </button>
+              <button
+                class="border border-white hover:bg-white hover:text-black text-white font-semibold px-8 py-3 rounded-lg transition duration-300"
+              >
+                View Projects
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div
+          class="slide absolute inset-0 w-full h-full opacity-0 transition-opacity duration-[1500ms] ease-in-out"
+        >
+          <img
+            src="Images/banner3.jpeg"
+            alt="Slide 3"
+            class="absolute inset-0 w-full h-full object-cover rounded-[40px]"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent rounded-[40px]"
+          ></div>
+
+          <div
+            class="relative z-10 flex flex-col items-center justify-center text-center text-white h-full px-8 animate-fadeInUp"
+          >
+            <p
+              class="text-gold font-semibold tracking-widest mb-3 uppercase text-lg"
+            >
+              Trusted Builders Since Day One
+            </p>
+            <h1
+              class="text-3xl md:text-7xl font-italiana font-bold mb-6 leading-tight"
+            >
+              Crafting Spaces<br />That Stand the Test of Time
+            </h1>
+            <p class="text-xs md:text-2xl mb-8 max-w-2xl">
+              With a legacy of quality and reliability, we specialize in
+              delivering world-class residential, commercial, and industrial
+              projects that define modern living.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+              <button
+                class="bg-gold hover:bg-white hover:text-black text-black font-semibold px-8 py-3 rounded-lg transition duration-300"
+              >
+                Get Started
+              </button>
+              <button
+                class="border border-white hover:bg-white hover:text-black text-white font-semibold px-8 py-3 rounded-lg transition duration-300"
+              >
+                View Projects
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dot Navigation -->
+        <div
+          class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex space-x-3 z-20"
+        >
+          <button
+            class="dot w-3 h-3 rounded-full bg-white opacity-50 hover:opacity-100 transition duration-300"
+            data-slide="0"
+          ></button>
+          <button
+            class="dot w-3 h-3 rounded-full bg-white opacity-50 hover:opacity-100 transition duration-300"
+            data-slide="1"
+          ></button>
+          <button
+            class="dot w-3 h-3 rounded-full bg-white opacity-50 hover:opacity-100 transition duration-300"
+            data-slide="2"
+          ></button>
+        </div>
+      </div>
+
+      <style>
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-fadeInUp {
+          animation: fadeInUp 1.2s ease forwards;
+        }
+      </style>
+    </section>
+
+    <!-- About Section -->
+    <section class="relative bg-white py-12 px-4 sm:px-8 overflow-hidden">
+      <!-- ✅ Background Image Layer -->
+      <div
+        class="absolute inset-0 bg-cover bg-center opacity-10 pointer-events-none"
+        style="background-image: url('Images/aboutbg.jpeg')"
+      ></div>
+
+      <div class="relative max-w-6xl mx-auto">
+        <!-- Main Content -->
+        <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <!-- Left: Anniversary Badge -->
+          <div class="flex justify-center md:justify-start">
+            <div class="relative">
+              <img
+                src="Images/aboutimg.png"
+                alt="about image"
+                class="w-full max-w-[600px] mb-5 h-auto md:h-[420px] object-contain z-10 relative rounded-lg shadow-lg"
+              />
+            </div>
+          </div>
+
+          <!-- Right: About Text -->
+          <div class="space-y-4">
+            <!-- Heading with Decorative Lines -->
+            <div class="flex items-center justify-center gap-4">
+              <div class="flex flex-col items-end">
+                <span class="w-20 h-[2px] bg-purple mb-1"></span>
+                <span class="w-10 h-[1px] bg-navy"></span>
+              </div>
+
+              <h2 class="text-2xl md:text-5xl font-serif font-bold text-purple">
+                Our Legacy
+              </h2>
+
+              <div class="flex flex-col items-start">
+                <span class="w-20 h-[2px] bg-purple mb-1"></span>
+                <span class="w-10 h-[1px] bg-navy"></span>
+              </div>
+            </div>
+
+            <p
+              class="text-navy text-base leading-relaxed text-center md:text-left"
+            >
+              <strong class="text-navy font-serif text-sm">
+                Your Trusted Partner in Innovative Construction Solutions </strong
+              ><br />
+              At PBIPL, we take immense pride in being a reliable and
+              forward-thinking partner in the construction industry. With a
+              strong foundation built on trust, quality, and innovation, we
+              deliver high-standard solutions tailored to meet the evolving
+              needs of our clients.
+            </p>
+
+            <p
+              class="text-navy text-base leading-relaxed text-center md:text-left"
+            >
+              Our expertise lies in Engineering, Procurement, and Construction
+              (EPC) services, where we seamlessly integrate cutting-edge
+              technologies with industry best practices. Whether it's an
+              Industrial facility, a Commercial space, or a Residential
+              development, we approach each project with a commitment to
+              precision, safety, and sustainability.
+            </p>
+          </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="pt-6 border-t border-gray-100">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+            <div
+              class="p-4 text-center flex flex-col items-center justify-center"
+            >
+              <h3
+                class="count text-3xl font-bold font-limelight text-navy w-full text-center"
+                data-target="100"
+              >
+                100+
+              </h3>
+              <p
+                class="text-xs text-navy mt-1 uppercase tracking-wider w-full text-center"
+              >
+                Buildings
+              </p>
+            </div>
+
+            <div
+              class="p-4 text-center flex flex-col items-center justify-center"
+            >
+              <h3
+                class="count text-3xl font-bold font-limelight text-navy w-full text-center"
+                data-target="20"
+              >
+                20M+
+              </h3>
+              <p
+                class="text-xs text-navy mt-1 uppercase tracking-wider w-full text-center"
+              >
+                Sq.Ft
+              </p>
+            </div>
+
+            <div
+              class="p-4 text-center flex flex-col items-center justify-center"
+            >
+              <h3
+                class="count text-3xl font-bold font-limelight text-navy w-full text-center"
+                data-target="47"
+              >
+                47+
+              </h3>
+              <p
+                class="text-xs text-navy mt-1 uppercase tracking-wider w-full text-center"
+              >
+                Awards
+              </p>
+            </div>
+
+            <div
+              class="p-4 text-center flex flex-col items-center justify-center"
+            >
+              <h3
+                class="count text-3xl font-bold font-limelight text-navy w-full text-center"
+                data-target="12"
+              >
+                12K+
+              </h3>
+              <p
+                class="text-xs text-navy mt-1 uppercase tracking-wider w-full text-center"
+              >
+                Residents
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section
+      class="relative py-16 bg-cover bg-center bg-fixed"
+      style="background-image: url('Images/dropdown.jpg')"
+    >
+      <!-- Overlay -->
+      <div class="absolute inset-0 bg-cream/60"></div>
+
+      <div class="relative container mx-auto px-4">
+        <!-- Portfolio Heading with Decorative Lines -->
+        <div class="text-center mb-12">
+          <div class="flex items-center justify-center gap-4">
+            <div class="flex flex-col items-end">
+              <span class="w-20 h-[2px] bg-purple mb-1"></span>
+              <span class="w-10 h-[1px] bg-navy"></span>
+            </div>
+
+            <h2 class="text-4xl font-extrabold font-serif text-purple">
+              Our Portfolio
+            </h2>
+
+            <div class="flex flex-col items-start">
+              <span class="w-20 h-[2px] bg-purple mb-1"></span>
+              <span class="w-10 h-[1px] bg-navy"></span>
+            </div>
+          </div>
+
+          <p class="text-navy font-serif max-w-2xl mx-auto mt-4">
+            Explore our curated selection of premium developments
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap justify-center mb-12 gap-3">
+          <button
+            class="filter-tab px-6 py-3 rounded-full font-semibold bg-gradient-to-r from-[#0F2027] via-[#203A43] to-[#2C5364] text-white border border-gold shadow-md transition-all duration-300 hover:scale-105 hover:shadow-lg hover:bg-gold hover:text-gold"
+            data-filter="all"
+          >
+            All Projects
+          </button>
+          <button
+            class="filter-tab px-6 py-3 rounded-full font-semibold bg-gradient-to-r from-[#0F2027] via-[#203A43] to-[#2C5364] text-white border border-gold shadow-md shadow-md transition-all duration-300 hover:bg-gold hover:text-gold hover:scale-105"
+            data-filter="completed"
+          >
+            Completed
+          </button>
+          <button
+            class="filter-tab px-6 py-3 rounded-full font-semibold bg-gradient-to-r from-[#0F2027] via-[#203A43] to-[#2C5364] text-white border border-gold shadow-md transition-all duration-300 hover:bg-gold hover:text-gold hover:scale-105"
+            data-filter="upcoming"
+          >
+            Upcoming
+          </button>
+          <button
+            class="filter-tab px-6 py-3 rounded-full font-semibold bg-gradient-to-r from-[#0F2027] via-[#203A43] to-[#2C5364] text-white border border-gold shadow-md transition-all duration-300 hover:bg-gold hover:text-gold hover:scale-105"
+            data-filter="recent"
+          >
+            Recent
+          </button>
+        </div>
+
+        <!-- Project Gallery -->
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          id="project-gallery"
+        >
+          <!-- Project 1 -->
+          <div
+            class="project-item group relative overflow-hidden rounded-xl shadow-xl transition-all duration-500 hover:shadow-2xl"
+            data-category="completed"
+          >
+            <div class="h-96 overflow-hidden">
+              <img
+                src="Images/proj1.jpeg"
+                alt="Elite Heights"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6"
+            >
+              <div
+                class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+              >
+                <h3 class="text-xl font-extrabold text-white mb-2">
+                  Elite Heights
+                </h3>
+                <p class="text-gray-200 mb-4">
+                  Luxury residential complex with modern amenities
+                </p>
+                <button
+                  class="bg-gold hover:bg-yellow-500 text-navy px-4 py-2 rounded-lg transition duration-300"
+                >
+                  View Project <span class="ml-2">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div
+            class="project-item group relative overflow-hidden rounded-xl shadow-xl transition-all duration-500 hover:shadow-2xl"
+            data-category="completed"
+          >
+            <div class="h-96 overflow-hidden">
+              <img
+                src="Images/proj2.jpeg"
+                alt="Royal Plaza"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6"
+            >
+              <div
+                class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+              >
+                <h3 class="text-xl font-extrabold text-white mb-2">
+                  Royal Plaza
+                </h3>
+                <p class="text-gray-200 mb-4">
+                  Premium commercial space in prime location
+                </p>
+                <button
+                  class="bg-gold hover:bg-yellow-500 text-navy px-4 py-2 rounded-lg transition duration-300"
+                >
+                  View Project <span class="ml-2">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div
+            class="project-item group relative overflow-hidden rounded-xl shadow-xl transition-all duration-500 hover:shadow-2xl"
+            data-category="upcoming"
+          >
+            <div class="h-96 overflow-hidden">
+              <img
+                src="Images/proj3.jpeg"
+                alt="Future City"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6"
+            >
+              <div
+                class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+              >
+                <h3 class="text-2xl font-extrabold text-white mb-2">
+                  Future City
+                </h3>
+                <p class="text-gray-200 mb-4">
+                  Smart city project with advanced technology
+                </p>
+                <button
+                  class="bg-gold hover:bg-yellow-500 text-navy px-4 py-2 rounded-lg transition duration-300"
+                >
+                  View Project <span class="ml-2">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View More Button -->
+        <div class="text-center mt-12">
+          <a href="projects.html">
+            <button
+              class="px-8 py-3 bg-gradient-to-r from-[#0F2027] via-[#203A43] to-[#2C5364] text-white border border-gold shadow-md border border-gold rounded-full font-medium hover:bg-gold hover:text-gold transition-all duration-300 shadow-md hover:shadow-lg"
+            >
+              View All Projects
+            </button>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-white" id="why-choose">
+      <div class="container mx-auto px-6">
+        <!-- Section Header -->
+        <div class="text-center mb-12">
+          <p class="text-navy text-sm font-bold tracking-wider uppercase mb-2">
+            Why Choose Us?
+          </p>
+          <h2 class="text-4xl font-serif font-bold text-navy mb-4">
+            Why we're your best choice
+          </h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            Developed in collaboration with clients and partners, we combine
+            experience, innovation, and adaptability to deliver excellence in
+            every project.
+          </p>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="grid md:grid-cols-3 gap-8 items-stretch">
+          <!-- Card 1 -->
+          <div
+            class="bg-white rounded-2xl shadow-md p-6 flex flex-col justify-between text-left border opacity-0 translate-y-10 transition-all duration-700 ease-out h-[420px]"
+          >
+            <div>
+              <div class="text-[#D2C1B6] text-3xl mb-3">
+                <i class="fas fa-lightbulb"></i>
+              </div>
+              <h3 class="text-xl font-bold text-navy mb-2">
+                Innovation Solutions
+              </h3>
+
+              <p class="text-gray-600 text-sm leading-relaxed mb-2">
+                Simple actions make a difference. It starts and ends with each
+                employee striving to deliver creative and safer construction
+                every day.
+              </p>
+              <p class="text-gray-600 text-sm leading-relaxed">
+                We integrate smart construction techniques and emerging
+                technologies to minimize costs while maximizing performance.
+              </p>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-gray-200 my-4"></div>
+
+            <!-- Stats -->
+            <div class="text-right">
+              <h4 class="text-4xl font-extrabold text-navy">800+</h4>
+              <p class="text-sm text-gray-500">Projects Completed</p>
+            </div>
+          </div>
+
+          <!-- Card 2 (Image) -->
+          <div
+            class="overflow-hidden rounded-2xl opacity-0 translate-y-10 transition-all duration-700 ease-out h-[420px]"
+          >
+            <img
+              src="Images/why1.jpg"
+              alt="Construction Project"
+              class="w-full h-full object-cover"
+            />
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            class="bg-white rounded-2xl shadow-md p-6 flex flex-col justify-between text-left border opacity-0 translate-y-10 transition-all duration-700 ease-out h-[420px]"
+          >
+            <div>
+              <div class="text-[#D2C1B6] text-3xl mb-3">
+                <i class="fas fa-tools"></i>
+              </div>
+              <h3 class="text-xl font-bold text-navy mb-2">
+                Quality Craftsmanship
+              </h3>
+              <p class="text-gray-600 text-sm leading-relaxed mb-2">
+                We ensure superior workmanship and the highest standards of
+                quality in every stage of construction.
+              </p>
+              <p class="text-gray-600 text-sm leading-relaxed mb-2">
+                Our dedicated team follows rigorous quality control protocols
+                that guarantee precision, durability, and aesthetic excellence.
+              </p>
+              <p class="text-gray-600 text-sm leading-relaxed">
+                Each project undergoes thorough inspection and client feedback
+                rounds, making sure our work exceeds expectations.
+              </p>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-gray-200 my-4"></div>
+
+            <!-- Stats -->
+            <div class="text-right">
+              <h4 class="text-4xl font-extrabold text-navy">800+</h4>
+              <p class="text-sm text-gray-500">Projects Completed</p>
+            </div>
+          </div>
+
+          <!-- Card 4 (Image) -->
+          <div
+            class="overflow-hidden rounded-2xl md:col-span-1 md:row-start-2 opacity-0 translate-y-10 transition-all duration-700 ease-out h-[420px]"
+          >
+            <img
+              src="Images/why2.png"
+              alt="Construction Site"
+              class="w-full h-full object-cover"
+            />
+          </div>
+
+          <!-- Card 5 -->
+          <div
+            class="bg-white rounded-2xl shadow-md p-6 flex flex-col justify-between text-left border opacity-0 translate-y-10 transition-all duration-700 ease-out h-[420px]"
+          >
+            <div>
+              <div class="text-[#D2C1B6] text-3xl mb-3">
+                <i class="fas fa-hard-hat"></i>
+              </div>
+              <h3 class="text-xl font-bold text-navy mb-2">
+                Expertise & Experience
+              </h3>
+              <p class="text-gray-600 text-sm leading-relaxed mb-2">
+                With decades of experience, our experts deliver safe and
+                reliable construction every single day.
+              </p>
+              <p class="text-gray-600 text-sm leading-relaxed mb-2">
+                Our professionals bring deep domain knowledge across
+                residential, commercial, and industrial projects — ensuring
+                tailored solutions.
+              </p>
+              <p class="text-gray-600 text-sm leading-relaxed">
+                The result is an unmatched combination of innovation and trust
+                built over years of successful collaborations.
+              </p>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-gray-200 my-4"></div>
+
+            <!-- Stats -->
+            <div class="text-right">
+              <h4 class="text-4xl font-extrabold text-navy">800+</h4>
+              <p class="text-sm text-gray-500">Projects Completed</p>
+            </div>
+          </div>
+
+          <!-- Card 6 (Image) -->
+          <div
+            class="overflow-hidden rounded-2xl opacity-0 translate-y-10 transition-all duration-700 ease-out h-[420px]"
+          >
+            <img
+              src="Images/why3.jpg"
+              alt="Building Progress"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- X-Factor Section -->
+    <section
+      class="relative py-20 bg-cover bg-center bg-fixed text-white"
+      style="background-image: url('Images/bg1.jpeg')"
+    >
+      <!-- Overlay -->
+      <div class="absolute inset-0 bg-black/60"></div>
+
+      <div class="relative container mx-auto px-6 z-10">
+        <!-- Heading -->
+        <div class="text-center mb-16">
+          <div class="flex items-center justify-center gap-4">
+            <div class="flex flex-col items-end">
+              <span class="w-20 h-[2px] bg-gold mb-1"></span>
+              <span class="w-10 h-[1px] bg-white"></span>
+            </div>
+
+            <h2 class="text-4xl font-extrabold font-italiana text-gold">
+              The Prospecta Build X-Factor
+            </h2>
+
+            <div class="flex flex-col items-start">
+              <span class="w-20 h-[2px] bg-gold mb-1"></span>
+              <span class="w-10 h-[1px] bg-white"></span>
+            </div>
+          </div>
+          <p class="text-lg text-white/80 mt-4 font-nunito">
+            What sets us apart in the competitive real estate landscape
+          </p>
+        </div>
+
+        <!-- Cards Layout -->
+        <div class="grid md:grid-cols-3 gap-10">
+          <!-- Card 1 -->
+          <div
+            class="group relative bg-white/10 rounded-2xl p-8 text-center backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-500 hover:-translate-y-2"
+          >
+            <div
+              class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gold w-16 h-16 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500"
+            >
+              <i class="fas fa-lightbulb text-navy text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-semibold mt-10 mb-4 font-italiana">
+              Innovation
+            </h3>
+            <p class="text-white/90">
+              We combine creative architecture and smart home integration to
+              redefine luxury and functionality.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            class="group relative bg-white/10 rounded-2xl p-8 text-center backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-500 hover:-translate-y-2"
+          >
+            <div
+              class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gold w-16 h-16 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500"
+            >
+              <i class="fas fa-leaf text-navy text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-semibold mt-10 mb-4 font-italiana">
+              Sustainability
+            </h3>
+            <p class="text-white/90">
+              Our developments prioritize green design, energy efficiency, and
+              environmental harmony.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            class="group relative bg-white/10 rounded-2xl p-8 text-center backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-500 hover:-translate-y-2"
+          >
+            <div
+              class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gold w-16 h-16 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500"
+            >
+              <i class="fas fa-users text-navy text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-semibold mt-10 mb-4 font-italiana">
+              Community
+            </h3>
+            <p class="text-white/90">
+              We focus on human-centric spaces that nurture connection, safety,
+              and belonging.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Awards & Gallery Preview -->
+    <section class="py-16 bg-gradient-to-b from-cream to-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+          <span
+            class="text-purple uppercase tracking-wider font-medium mb-2 block"
+          >
+            Our Achievements
+          </span>
+
+          <!-- Heading with Decorative Lines -->
+          <div class="flex items-center justify-center gap-4">
+            <!-- Left Lines -->
+            <div class="flex flex-col items-end">
+              <span class="w-20 h-[2px] bg-purple mb-1"></span>
+              <span class="w-10 h-[1px] bg-navy"></span>
+            </div>
+
+            <!-- Heading Text -->
+            <h2 class="text-4xl font-bold font-italiana text-navy">
+              Awards and Recognition
+            </h2>
+
+            <!-- Right Lines -->
+            <div class="flex flex-col items-start">
+              <span class="w-20 h-[2px] bg-purple mb-1"></span>
+              <span class="w-10 h-[1px] bg-navy"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Awards Cards - Carousel Style -->
+        <div class="relative mb-16">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-8">
+            <!-- Award 1 -->
+            <div
+              class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-gold transform hover:-translate-y-2"
+            >
+              <div class="flex items-center mb-6">
+                <div
+                  class="bg-gold/30 w-14 h-14 rounded-lg flex items-center justify-center mr-4"
+                >
+                  <i class="fas fa-trophy text-purple text-2xl"></i>
+                </div>
+                <div>
+                  <span class="text-sm text-gray-500">2023 Winner</span>
+                  <h3 class="text-xl font-bold text-navy">Best Developer</h3>
+                </div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Recognized for excellence in innovative residential developments
+                at the Real Estate Excellence Awards
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-gray-400">June 2023</span>
+                <button
+                  class="text-purple hover:text-gold-dark text-sm font-medium"
+                >
+                  Read More →
+                </button>
+              </div>
+            </div>
+
+            <!-- Award 2 -->
+            <div
+              class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-gold transform hover:-translate-y-2"
+            >
+              <div class="flex items-center mb-6">
+                <div
+                  class="bg-gold/30 w-14 h-14 rounded-lg flex items-center justify-center mr-4"
+                >
+                  <i class="fas fa-medal text-purple text-2xl"></i>
+                </div>
+                <div>
+                  <span class="text-sm text-gray-500"
+                    >Platinum Certification</span
+                  >
+                  <h3 class="text-xl font-bold text-navy">
+                    Green Building Award
+                  </h3>
+                </div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Honored by the Sustainable Construction Council for our
+                eco-friendly high-rise projects
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-gray-400">March 2023</span>
+                <button
+                  class="text-purple hover:text-gold-dark text-sm font-medium"
+                >
+                  Read More →
+                </button>
+              </div>
+            </div>
+
+            <!-- Award 3 -->
+            <div
+              class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-gold transform hover:-translate-y-2"
+            >
+              <div class="flex items-center mb-6">
+                <div
+                  class="bg-gold/30 w-14 h-14 rounded-lg flex items-center justify-center mr-4"
+                >
+                  <i class="fas fa-star text-purple text-2xl"></i>
+                </div>
+                <div>
+                  <span class="text-sm text-gray-500">5-Star Rating</span>
+                  <h3 class="text-xl font-bold text-navy">Customer Choice</h3>
+                </div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Voted by residents as the most trusted developer in the Property
+                Buyers Association survey
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-gray-400">January 2024</span>
+                <button
+                  class="text-purple hover:text-gold-dark text-sm font-medium"
+                >
+                  Read More →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Section -->
+       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+  <div
+    class="group relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300"
+  >
+    <img
+      src="Images/award1.jpg"
+      alt="Award Ceremony"
+      class="w-full h-64 object-cover group-hover:scale-110 transition duration-500"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5"
+    >
+      <span class="text-white font-semibold text-lg">2023 Awards Gala</span>
+    </div>
+  </div>
+
+  <div
+    class="group relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300"
+  >
+    <img
+      src="Images/award2.png"
+      alt="Project Site"
+      class="w-full h-64 object-cover group-hover:scale-110 transition duration-500"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5"
+    >
+      <span class="text-white font-semibold text-lg">Elite Heights Project</span>
+    </div>
+  </div>
+
+  <div
+    class="group relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300"
+  >
+    <img
+      src="Images/award3.jpg"
+      alt="Team Celebration"
+      class="w-full h-64 object-cover group-hover:scale-110 transition duration-500"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5"
+    >
+      <span class="text-white font-semibold text-lg">Team Celebration</span>
+    </div>
+  </div>
+
+  <div
+    class="group relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300"
+  >
+    <img
+      src="Images/award4.png"
+      alt="Green Certification"
+      class="w-full h-64 object-cover group-hover:scale-110 transition duration-500"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5"
+    >
+      <span class="text-white font-semibold text-lg">Sustainability Award</span>
+    </div>
+  </div>
+</div>
+
+
+        <div class="text-center mt-12">
+          <button
+            class="px-8 py-3 bg-navy text-white rounded-full font-medium hover:bg-navy-dark transition-all duration-300 shadow-md hover:shadow-lg flex items-center mx-auto"
+          >
+            View All Awards
+            <i class="fas fa-arrow-right ml-2"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clients Section -->
+  <section class="py-16 bg-white overflow-hidden">
+  <div class="container mx-auto px-4">
+
+    <!-- Heading -->
+    <div class="text-center mb-12">
+      <div class="flex items-center justify-center gap-4">
+        <div class="flex flex-col items-end">
+          <span class="w-20 h-[2px] bg-gold mb-1"></span>
+          <span class="w-10 h-[1px] bg-navy"></span>
+        </div>
+
+        <h2 class="text-4xl font-bold font-italiana text-navy">
+          Our Trusted Partners
+        </h2>
+
+        <div class="flex flex-col items-start">
+          <span class="w-20 h-[2px] bg-gold mb-1"></span>
+          <span class="w-10 h-[1px] bg-navy"></span>
+        </div>
+      </div>
+
+      <p class="text-navy mt-4">
+        Working with industry leaders to deliver excellence
+      </p>
+    </div>
+
+    <!-- Logos Container -->
+    <div class="relative">
+      <div class="flex space-x-12 scroll-container">
+
+        <!-- Logo Item -->
+        <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client1.png" alt="Client 1" class="max-h-16 object-contain">
+        </div>
+
+        <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client2.png" alt="Client 2" class="max-h-16 object-contain">
+        </div>
+
+        <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client3.png" alt="Client 3" class="max-h-16 object-contain">
+        </div>
+
+        <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client4.png" alt="Client 4" class="max-h-16 object-contain">
+        </div>
+
+        <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client5.png" alt="Client 5" class="max-h-16 object-contain">
+        </div>
+
+        <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client6.png" alt="Client 6" class="max-h-16 object-contain">
+        </div>
+
+         <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client7.png" alt="Client 4" class="max-h-16 object-contain">
+        </div>
+
+        <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client8.png" alt="Client 5" class="max-h-16 object-contain">
+        </div>
+
+        <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client9.png" alt="Client 6" class="max-h-16 object-contain">
+        </div>
+
+        <!-- Duplicate for infinite scrolling -->
+        <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client1.png" alt="Client 1" class="max-h-16 object-contain">
+        </div>
+
+        <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client2.png" alt="Client 2" class="max-h-16 object-contain">
+        </div>
+
+        <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client3.png" alt="Client 3" class="max-h-16 object-contain">
+        </div>
+
+        <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client4.png" alt="Client 4" class="max-h-16 object-contain">
+        </div>
+
+        <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client5.png" alt="Client 5" class="max-h-16 object-contain">
+        </div>
+
+        <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client6.png" alt="Client 6" class="max-h-16 object-contain">
+        </div>
+
+         <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client7.png" alt="Client 4" class="max-h-16 object-contain">
+        </div>
+
+        <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client8.png" alt="Client 5" class="max-h-16 object-contain">
+        </div>
+
+        <div class="flex-shrink-0 bg-gray-100 rounded-lg p-4 w-48 h-24 flex items-center justify-center">
+          <img src="Images/client9.png" alt="Client 6" class="max-h-16 object-contain">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Footer -->
+   <footer class="relative text-white py-10 overflow-hidden bg-gradient-to-b from-[#0A0F24] via-[#12306A] to-[#091526]">
+    <div class="container mx-auto px-4">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+        <div class="lg:col-span-1">
+          <div class="flex items-center mb-4">
+            <div class="w-50 h-20 rounded-lg flex items-center justify-center overflow-hidden">
+              <img src="Images/logowhite.png" alt="Logo" class="w-full h-full object-contain" />
+            </div>
+          </div>
+          <p class="text-gray-300 mb-4 text-sm leading-relaxed">Building dreams, creating communities, and delivering excellence in Industrial development.</p>
+          <div class="flex gap-2">
+            <a href="#" class="w-9 h-9 bg-[#111936] rounded-lg flex items-center justify-center hover:bg-amber-400 hover:text-black"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="w-9 h-9 bg-[#111936] rounded-lg flex items-center justify-center hover:bg-amber-400 hover:text-black"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="w-9 h-9 bg-[#111936] rounded-lg flex items-center justify-center hover:bg-amber-400 hover:text-black"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="w-9 h-9 bg-[#111936] rounded-lg flex items-center justify-center hover:bg-amber-400 hover:text-black"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1 grid grid-cols-2 gap-6">
+          <div>
+            <h3 class="text-md font-bold mb-3 text-white border-l-3 border-purple pl-2">Explore</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="index.html" class="text-gray-300 hover:text-gold">• Home</a></li>
+              <li><a href="about.html" class="text-gray-300 hover:text-gold">• About</a></li>
+              <li><a href="projects.html" class="text-gray-300 hover:text-gold">• Projects</a></li>
+              <li><a href="gallery.html" class="text-gray-300 hover:text-gold">• Gallery</a></li>
+              <li><a href="contact.html" class="text-gray-300 hover:text-gold">• Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-md font-bold mb-3 text-white border-l-3 border-purple pl-2">Services</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="text-gray-300 hover:text-gold">• Residential</a></li>
+              <li><a href="#" class="text-gray-300 hover:text-gold">• Commercial</a></li>
+              <li><a href="#" class="text-gray-300 hover:text-gold">• Property Mgmt</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1 bg-[#111936]/40 backdrop-blur-sm rounded-lg p-4 border border-white/10">
+          <h3 class="text-md font-semibold mb-3 text-white border-l-3 border-purple pl-2">Contact</h3>
+          <div class="space-y-3 text-sm text-gray-200">
+            <div class="flex items-center"><i class="fas fa-map-marker-alt mr-2 text-gold"></i> PUNE OFFICE C-803, AMAR BUSINESS ZONE, BANER, PUNE-411045</div>
+            <div class="flex items-center"><i class="fas fa-phone mr-2 text-gold"></i> +91 95495 43838</div>
+            <div class="flex items-center"><i class="fas fa-envelope mr-2 text-gold"></i> info@prospectabuildx.com</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1 bg-[#111936]/40 backdrop-blur-sm rounded-lg p-4 border border-white/10">
+          <h3 class="text-md font-semibold mb-3 text-white border-l-3 border-purple pl-2">Hours</h3>
+          <div class="text-sm space-y-1 text-gray-200">
+            <p class="flex justify-between">Mon - Fri <span class="text-gold font-medium">9AM - 6PM</span></p>
+            <p class="flex justify-between">Saturday <span class="text-gold font-medium">10AM - 4PM</span></p>
+            <p class="flex justify-between">Sunday <span class="text-red-200">Closed</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 flex flex-col md:flex-row justify-between text-xs text-gray-400">
+        <span>© 2025 Prospecta Build X. All rights reserved.</span>
+        <div class="flex gap-4 mt-2 md:mt-0">
+          <a href="#" class="hover:text-amber-400">Privacy</a>
+          <a href="#" class="hover:text-amber-400">Terms</a>
+          <a href="#" class="hover:text-amber-400">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+  </body>
+</html>

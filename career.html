@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prospecta BuildX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts Preconnect and Import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Italiana&family=Limelight&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts Preconnect and Import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Italiana&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: "#0C2B4E",
+              purple: "#2E5077",
+              cream: "#FFF2EF",
+              beige: "#F3EEEA",
+              gold: "#EFECE3",
+            },
+            fontFamily: {
+              italiana: ["Italiana", "serif"],
+              limelight: ["Limelight", "cursive"],
+              nunito: ["Nunito", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+   
+
+    <style>
+        .hero-slider {
+            background-size: cover;
+            background-position: center;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .scroll-container {
+            animation: scroll 20s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream">
+    <!-- Top Header -->
+    <div class="bg-navy text-white py-2 px-4">
+      <div class="container mx-auto flex justify-between items-center text-sm">
+        <div class="flex space-x-4">
+          <span><i class="fas fa-envelope mr-2"></i>info@prospectabuildx.com</span>
+          <span><i class="fas fa-phone mr-2"></i>+91 9549543838</span>
+        </div>
+        <div class="flex space-x-3">
+          <a href="#" class="hover:text-gold"
+            ><i class="fab fa-facebook"></i
+          ></a>
+          <a href="#" class="hover:text-gold"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a href="#" class="hover:text-gold"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center py-3">
+          <!-- Logo -->
+          <a href="index.html" class="flex items-center space-x-2">
+            <img
+              src="Images/prospecta buildx Logo.jpg"
+              alt="Prospecta BuildX Logo"
+              class="h-20 w-auto object-contain transition-all duration-300 hover:scale-105 -my-2"
+            />
+          </a>
+
+          <!-- Desktop Menu -->
+          <div class="hidden lg:flex space-x-8 items-center relative">
+            <a href="index.html" class="text-navy hover:text-purple font-medium"
+              >Home</a
+            >
+            <a href="about.html" class="text-navy hover:text-purple font-medium"
+              >About</a
+            >
+            <!-- Projects Dropdown -->
+            <div class="relative group" id="projects-dropdown">
+              <a
+                href="projects.html"
+                class="text-navy hover:text-purple font-medium flex items-center"
+              >
+                Projects
+                <i
+                  class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"
+                ></i>
+              </a>
+
+              <!-- Compact Mega Dropdown -->
+              <div
+                id="projects-mega-dropdown"
+                class="absolute top-full mt-1 w-[70vw] max-w-[800px] bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-out translate-y-[-8px] z-50 overflow-hidden left-1/2 -translate-x-1/2"
+              >
+                <div class="container mx-auto px-4 py-3">
+                  <div class="grid grid-cols-2 gap-4">
+                    <!-- Commercial -->
+                    <div>
+                      <div class="flex items-center mb-2">
+                        <img
+                          src="Images/nav1.jpg"
+                          class="w-10 h-10 rounded-md object-cover mr-2"
+                          alt="Commercial"
+                        />
+                        <h3
+                          class="text-sm font-bold text-navy uppercase tracking-wide"
+                        >
+                          Commercial
+                        </h3>
+                      </div>
+
+                      <!-- ✅ FILTER FIXED (added data-filter) -->
+                      <div class="flex space-x-2 mb-2 text-[11px]">
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-navy text-white"
+                          data-filter="ongoing"
+                        >
+                          Ongoing
+                        </button>
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-gray-100 text-navy"
+                          data-filter="completed"
+                        >
+                          Completed
+                        </button>
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-gray-100 text-navy"
+                          data-filter="all"
+                        >
+                          All
+                        </button>
+                      </div>
+
+                      <!-- ✅ GAP REDUCED between title and status -->
+                      <ul class="space-y-1 text-xs project-list">
+                        <li
+                          class="flex items-center justify-between text-navy hover:text-purple transition"
+                          data-type="ongoing"
+                        >
+                          <span class="pr-1">Tower of Ascend</span>
+                          <span
+                            class="text-[9px] bg-purple/10 text-purple px-1 py-0.5 rounded-full"
+                            >Ongoing</span
+                          >
+                        </li>
+
+                        <li
+                          class="flex items-center justify-between text-navy hover:text-purple transition"
+                          data-type="completed"
+                        >
+                          <span class="pr-1">Eco Tower</span>
+                          <span
+                            class="text-[9px] bg-green-100 text-green-700 px-1 py-0.5 rounded-full"
+                            >Completed</span
+                          >
+                        </li>
+                      </ul>
+                    </div>
+
+                    <!-- Industrial -->
+                    <div class="border-l border-gray-200 pl-4">
+                      <div class="flex items-center mb-2">
+                        <img
+                          src="Images/nav2.jpg"
+                          class="w-10 h-10 rounded-md object-cover mr-2"
+                          alt="Industrial"
+                        />
+                        <h3
+                          class="text-sm font-bold text-navy uppercase tracking-wide"
+                        >
+                          Industrial
+                        </h3>
+                      </div>
+
+                      <!-- ✅ FILTER FIXED -->
+                      <div class="flex space-x-2 mb-2 text-[11px]">
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-navy text-white"
+                          data-filter="ongoing"
+                        >
+                          Ongoing
+                        </button>
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-gray-100 text-navy"
+                          data-filter="completed"
+                        >
+                          Completed
+                        </button>
+                        <button
+                          class="filter-btn px-2 py-1 rounded-full bg-gray-100 text-navy"
+                          data-filter="all"
+                        >
+                          All
+                        </button>
+                      </div>
+
+                      <!-- ✅ GAP REDUCED -->
+                      <ul class="space-y-1 text-xs project-list">
+                        <li
+                          class="flex items-center justify-between text-navy hover:text-purple transition"
+                          data-type="ongoing"
+                        >
+                          <span class="pr-1">Precision Park</span>
+                          <span
+                            class="text-[9px] bg-purple/10 text-purple px-1 py-0.5 rounded-full"
+                            >Ongoing</span
+                          >
+                        </li>
+
+                        <li
+                          class="flex items-center justify-between text-navy hover:text-purple transition"
+                          data-type="completed"
+                        >
+                          <span class="pr-1">Industrial Edge</span>
+                          <span
+                            class="text-[9px] bg-green-100 text-green-700 px-1 py-0.5 rounded-full"
+                            >Completed</span
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- View All -->
+                  <div class="mt-3 pt-2 border-t border-gray-200 text-center">
+                    <a
+                      href="projects.html"
+                      class="inline-flex items-center text-purple font-medium hover:text-navy transition text-xs"
+                    >
+                      View All Projects
+                      <i class="fas fa-arrow-right ml-1 text-[10px]"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="group-companies.html"
+              class="text-navy hover:text-purple font-medium"
+              >Group of Companies</a
+            >
+            <a
+              href="gallery.html"
+              class="text-navy hover:text-purple font-medium"
+              >Awards & Gallery</a
+            >
+            <a
+              href="career.html"
+              class="text-navy hover:text-purple font-medium"
+              >Career</a
+            >
+            <a
+              href="contact.html"
+              class="text-navy hover:text-purple font-medium"
+              >Contact</a
+            >
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button class="lg:hidden text-navy" id="mobile-menu-btn">
+            <i class="fas fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobile-menu"
+      class="mobile-menu fixed inset-0 z-50 bg-white lg:hidden"
+    >
+      <div class="flex flex-col h-full">
+        <!-- Mobile Menu Header -->
+        <div
+          class="flex justify-between items-center p-4 border-b border-gray-200"
+        >
+          <a href="index.html" class="flex items-center space-x-2">
+            <img
+              src="Images/prospecta buildx Logo.jpg"
+              alt="Prospecta BuildX Logo"
+              class="h-16 w-auto object-contain"
+            />
+          </a>
+          <button id="close-menu-btn" class="text-navy p-2">
+            <i class="fas fa-times text-2xl"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Items -->
+        <div class="flex-1 overflow-y-auto py-4 px-4">
+          <ul class="space-y-2">
+            <li>
+              <a
+                href="index.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="about.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >About</a
+              >
+            </li>
+            <li>
+              <a
+                href="group-companies.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Group of Companies</a
+              >
+            </li>
+
+            <!-- Mobile Projects Dropdown -->
+            <li class="relative">
+              <button
+                id="mobile-projects-toggle"
+                class="w-full flex justify-between items-center py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+              >
+                <span>Projects</span>
+                <i class="fas fa-chevron-down text-xs transition-transform"></i>
+              </button>
+
+              <!-- Mobile Projects Submenu -->
+              <div id="mobile-projects-menu" class="hidden pl-6 mt-2 space-y-2">
+                <div class="mb-4">
+                  <h4 class="font-bold text-navy mb-2">Residential</h4>
+                  <ul class="space-y-1">
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Tulips Gold</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Windermere</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Springs</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="mb-4">
+                  <h4 class="font-bold text-navy mb-2">Commercial</h4>
+                  <ul class="space-y-1">
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Tower of Ascend</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Eco Tower</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="mb-4">
+                  <h4 class="font-bold text-navy mb-2">Industrial</h4>
+                  <ul class="space-y-1">
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Precision Park</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        class="block py-2 px-4 text-navy rounded-lg hover:bg-purple/10 transition"
+                        >Industrial Edge</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="pt-2 border-t border-gray-200">
+                  <a
+                    href="projects.html"
+                    class="block py-2 px-4 text-purple font-medium rounded-lg hover:bg-purple/10 transition"
+                    >View All Projects</a
+                  >
+                </div>
+              </div>
+            </li>
+
+            <li>
+              <a
+                href="gallery.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Awards & Gallery</a
+              >
+            </li>
+            <li>
+              <a
+                href="career.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Career</a
+              >
+            </li>
+            <li>
+              <a
+                href="contact.html"
+                class="block py-3 px-4 text-navy font-medium rounded-lg hover:bg-purple/10 transition"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Mobile Menu Footer -->
+        <div class="p-4 border-t border-gray-200">
+          <div class="flex justify-center space-x-4 mb-4">
+            <a href="#" class="text-navy hover:text-purple"
+              ><i class="fab fa-facebook text-xl"></i
+            ></a>
+            <a href="#" class="text-navy hover:text-purple"
+              ><i class="fab fa-instagram text-xl"></i
+            ></a>
+            <a href="#" class="text-navy hover:text-purple"
+              ><i class="fab fa-linkedin text-xl"></i
+            ></a>
+          </div>
+          <div class="text-center text-sm text-gray-600">
+            <p>info@eliterealty.com</p>
+            <p>+91 98765 43210</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Hero Banner -->
+<section class="relative h-96 bg-gradient-to-r from-[#0C2B4E] to-[#2E5077] flex items-center justify-center overflow-hidden">
+
+
+  <!-- Floating Bubbles -->
+  <div class="absolute top-10 left-10 w-6 h-6 bg-white/30 rounded-full animate-bounce"></div>
+  <div class="absolute top-24 right-16 w-10 h-10 bg-white/20 rounded-full animate-ping"></div>
+  <div class="absolute bottom-32 left-20 w-8 h-8 bg-white/25 rounded-full animate-pulse"></div>
+  <div class="absolute top-40 right-40 w-5 h-5 bg-white/30 rounded-full animate-bounce delay-200"></div>
+  <div class="absolute bottom-20 right-10 w-12 h-12 bg-white/10 rounded-full animate-pulse"></div>
+  <div class="absolute top-14 left-1/3 w-7 h-7 bg-white/20 rounded-full animate-bounce delay-300"></div>
+
+  <!-- Bottom Semi-Circle -->
+  <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[150%] h-40 bg-white rounded-t-full"></div>
+
+  <!-- Text Content -->
+  <div class="text-center text-white relative z-10">
+    <h1 class="text-5xl md:text-6xl font-bold mb-4 drop-shadow-lg">Join Our Team</h1>
+    <p class="text-xl opacity-90">Build Your Career with Elite Realty</p>
+  </div>
+
+</section>
+
+
+    <!-- Why Work With Us -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-navy mb-4">Why Choose Elite Realty</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Join a dynamic team that values innovation, growth, and excellence in everything we do</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="bg-purple/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-chart-line text-purple text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3">Career Growth</h3>
+                    <p class="text-gray-600">Clear career progression paths with opportunities for advancement and skill development</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-purple/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-users text-purple text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3">Great Team</h3>
+                    <p class="text-gray-600">Work with passionate professionals in a collaborative and supportive environment</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-purple/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-gift text-purple text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3">Great Benefits</h3>
+                    <p class="text-gray-600">Competitive salary, health insurance, performance bonuses, and comprehensive benefits package</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-purple/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-lightbulb text-purple text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3">Innovation</h3>
+                    <p class="text-gray-600">Be part of cutting-edge projects and contribute to innovative real estate solutions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Current Openings -->
+    <section class="py-16 bg-cream">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-navy mb-4">Current Openings</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Explore exciting career opportunities across various departments</p>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Job Opening 1 -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-3">
+                                <h3 class="text-2xl font-bold text-navy mr-4">Senior Architect</h3>
+                                <span class="bg-purple/10 text-purple px-3 py-1 rounded-full text-sm font-medium">Full Time</span>
+                            </div>
+                            <div class="flex flex-wrap items-center text-gray-600 mb-4 space-x-6">
+                                <div class="flex items-center">
+                                    <i class="fas fa-map-marker-alt mr-2"></i>
+                                    <span>Metro City</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-briefcase mr-2"></i>
+                                    <span>5-8 years experience</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-rupee-sign mr-2"></i>
+                                    <span>₹8-12 LPA</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4">We are looking for a creative and experienced Senior Architect to lead our design team and work on premium residential and commercial projects.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">AutoCAD</span>
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">3D Modeling</span>
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">Project Management</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 lg:mt-0 lg:ml-6">
+                            <button class="bg-purple hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition duration-300 w-full lg:w-auto">
+                                Apply Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Opening 2 -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-3">
+                                <h3 class="text-2xl font-bold text-navy mr-4">Sales Manager</h3>
+                                <span class="bg-purple/10 text-purple px-3 py-1 rounded-full text-sm font-medium">Full Time</span>
+                            </div>
+                            <div class="flex flex-wrap items-center text-gray-600 mb-4 space-x-6">
+                                <div class="flex items-center">
+                                    <i class="fas fa-map-marker-alt mr-2"></i>
+                                    <span>Multiple Locations</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-briefcase mr-2"></i>
+                                    <span>3-5 years experience</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-rupee-sign mr-2"></i>
+                                    <span>₹6-10 LPA + Incentives</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4">Join our sales team to drive revenue growth and build lasting relationships with clients in the real estate market.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">Sales Strategy</span>
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">Client Relations</span>
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">Team Leadership</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 lg:mt-0 lg:ml-6">
+                            <button class="bg-purple hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition duration-300 w-full lg:w-auto">
+                                Apply Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Opening 3 -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-3">
+                                <h3 class="text-2xl font-bold text-navy mr-4">Project Manager</h3>
+                                <span class="bg-purple/10 text-purple px-3 py-1 rounded-full text-sm font-medium">Full Time</span>
+                            </div>
+                            <div class="flex flex-wrap items-center text-gray-600 mb-4 space-x-6">
+                                <div class="flex items-center">
+                                    <i class="fas fa-map-marker-alt mr-2"></i>
+                                    <span>Metro City</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-briefcase mr-2"></i>
+                                    <span>4-7 years experience</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-rupee-sign mr-2"></i>
+                                    <span>₹7-11 LPA</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4">Lead construction projects from planning to completion, ensuring quality delivery within timeline and budget.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">Construction Management</span>
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">Quality Control</span>
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">Budget Planning</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 lg:mt-0 lg:ml-6">
+                            <button class="bg-purple hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition duration-300 w-full lg:w-auto">
+                                Apply Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Opening 4 -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-3">
+                                <h3 class="text-2xl font-bold text-navy mr-4">Digital Marketing Specialist</h3>
+                                <span class="bg-purple/10 text-purple px-3 py-1 rounded-full text-sm font-medium">Full Time</span>
+                            </div>
+                            <div class="flex flex-wrap items-center text-gray-600 mb-4 space-x-6">
+                                <div class="flex items-center">
+                                    <i class="fas fa-map-marker-alt mr-2"></i>
+                                    <span>Metro City</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-briefcase mr-2"></i>
+                                    <span>2-4 years experience</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-rupee-sign mr-2"></i>
+                                    <span>₹4-7 LPA</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4">Drive our digital presence and create engaging marketing campaigns to promote our real estate projects.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">SEO/SEM</span>
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">Social Media</span>
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">Content Creation</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 lg:mt-0 lg:ml-6">
+                            <button class="bg-purple hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition duration-300 w-full lg:w-auto">
+                                Apply Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Opening 5 -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-3">
+                                <h3 class="text-2xl font-bold text-navy mr-4">Finance Manager</h3>
+                                <span class="bg-purple/10 text-purple px-3 py-1 rounded-full text-sm font-medium">Full Time</span>
+                            </div>
+                            <div class="flex flex-wrap items-center text-gray-600 mb-4 space-x-6">
+                                <div class="flex items-center">
+                                    <i class="fas fa-map-marker-alt mr-2"></i>
+                                    <span>Metro City</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-briefcase mr-2"></i>
+                                    <span>5-8 years experience</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-rupee-sign mr-2"></i>
+                                    <span>₹8-12 LPA</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4">Manage financial operations, budgeting, and strategic financial planning for our real estate projects.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">Financial Planning</span>
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">Budget Management</span>
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">Risk Analysis</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 lg:mt-0 lg:ml-6">
+                            <button class="bg-purple hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition duration-300 w-full lg:w-auto">
+                                Apply Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Upload Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-navy mb-4">Submit Your Resume</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Don't see a perfect match? Send us your resume and we'll keep you in mind for future opportunities</p>
+                </div>
+                
+                <div class="bg-cream rounded-lg p-8">
+                    <form class="space-y-6" id="resumeForm">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="fullName" class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple focus:border-transparent">
+                            </div>
+                            <div>
+                                <label for="emailAddress" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                <input type="email" id="emailAddress" name="emailAddress" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="phoneNumber" class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                <input type="tel" id="phoneNumber" name="phoneNumber" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple focus:border-transparent">
+                            </div>
+                            <div>
+                                <label for="experience" class="block text-sm font-medium text-gray-700 mb-2">Years of Experience</label>
+                                <select id="experience" name="experience" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple focus:border-transparent">
+                                    <option value="">Select experience</option>
+                                    <option value="0-1">0-1 years</option>
+                                    <option value="2-3">2-3 years</option>
+                                    <option value="4-5">4-5 years</option>
+                                    <option value="6-8">6-8 years</option>
+                                    <option value="9+">9+ years</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="position" class="block text-sm font-medium text-gray-700 mb-2">Position of Interest</label>
+                            <input type="text" id="position" name="position" placeholder="e.g., Architect, Sales Manager, Project Manager" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple focus:border-transparent">
+                        </div>
+                        
+                        <div>
+                            <label for="currentSalary" class="block text-sm font-medium text-gray-700 mb-2">Current Salary (Optional)</label>
+                            <input type="text" id="currentSalary" name="currentSalary" placeholder="e.g., ₹5 LPA" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple focus:border-transparent">
+                        </div>
+                        
+                        <div>
+                            <label for="coverLetter" class="block text-sm font-medium text-gray-700 mb-2">Cover Letter</label>
+                            <textarea id="coverLetter" name="coverLetter" rows="4" placeholder="Tell us why you'd like to work with Elite Realty..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple focus:border-transparent"></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Upload Resume *</label>
+                            <div class="file-upload">
+                                <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+                                <label for="resume" class="w-full bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:bg-gray-50 transition duration-300 block">
+                                    <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                                    <p class="text-gray-600 mb-2">Click to upload your resume</p>
+                                    <p class="text-sm text-gray-500">PDF, DOC, or DOCX (Max 5MB)</p>
+                                </label>
+                            </div>
+                            <div id="fileName" class="mt-2 text-sm text-gray-600"></div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="consent" name="consent" required class="h-4 w-4 text-purple focus:ring-purple border-gray-300 rounded">
+                            <label for="consent" class="ml-2 block text-sm text-gray-700">
+                                I consent to Elite Realty storing and processing my personal data for recruitment purposes
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-purple hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                            Submit Application
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+  <footer class="relative text-white py-10 overflow-hidden bg-gradient-to-b from-[#0A0F24] via-[#12306A] to-[#091526]">
+    <div class="container mx-auto px-4">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+        <div class="lg:col-span-1">
+          <div class="flex items-center mb-4">
+            <div class="w-50 h-20 rounded-lg flex items-center justify-center overflow-hidden">
+              <img src="Images/logowhite.png" alt="Logo" class="w-full h-full object-contain" />
+            </div>
+          </div>
+          <p class="text-gray-300 mb-4 text-sm leading-relaxed">Building dreams, creating communities, and delivering excellence in Industrial development.</p>
+          <div class="flex gap-2">
+            <a href="#" class="w-9 h-9 bg-[#111936] rounded-lg flex items-center justify-center hover:bg-amber-400 hover:text-black"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="w-9 h-9 bg-[#111936] rounded-lg flex items-center justify-center hover:bg-amber-400 hover:text-black"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="w-9 h-9 bg-[#111936] rounded-lg flex items-center justify-center hover:bg-amber-400 hover:text-black"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="w-9 h-9 bg-[#111936] rounded-lg flex items-center justify-center hover:bg-amber-400 hover:text-black"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1 grid grid-cols-2 gap-6">
+          <div>
+            <h3 class="text-md font-bold mb-3 text-white border-l-3 border-purple pl-2">Explore</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="index.html" class="text-gray-300 hover:text-gold">• Home</a></li>
+              <li><a href="about.html" class="text-gray-300 hover:text-gold">• About</a></li>
+              <li><a href="projects.html" class="text-gray-300 hover:text-gold">• Projects</a></li>
+              <li><a href="gallery.html" class="text-gray-300 hover:text-gold">• Gallery</a></li>
+              <li><a href="contact.html" class="text-gray-300 hover:text-gold">• Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-md font-bold mb-3 text-white border-l-3 border-purple pl-2">Services</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="text-gray-300 hover:text-gold">• Residential</a></li>
+              <li><a href="#" class="text-gray-300 hover:text-gold">• Commercial</a></li>
+              <li><a href="#" class="text-gray-300 hover:text-gold">• Property Mgmt</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1 bg-[#111936]/40 backdrop-blur-sm rounded-lg p-4 border border-white/10">
+          <h3 class="text-md font-semibold mb-3 text-white border-l-3 border-purple pl-2">Contact</h3>
+          <div class="space-y-3 text-sm text-gray-200">
+            <div class="flex items-center"><i class="fas fa-map-marker-alt mr-2 text-gold"></i> PUNE OFFICE C-803, AMAR BUSINESS ZONE, BANER, PUNE-411045</div>
+            <div class="flex items-center"><i class="fas fa-phone mr-2 text-gold"></i> +91 95495 43838</div>
+            <div class="flex items-center"><i class="fas fa-envelope mr-2 text-gold"></i> info@prospectabuildx.com</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-1 bg-[#111936]/40 backdrop-blur-sm rounded-lg p-4 border border-white/10">
+          <h3 class="text-md font-semibold mb-3 text-white border-l-3 border-purple pl-2">Hours</h3>
+          <div class="text-sm space-y-1 text-gray-200">
+            <p class="flex justify-between">Mon - Fri <span class="text-gold font-medium">9AM - 6PM</span></p>
+            <p class="flex justify-between">Saturday <span class="text-gold font-medium">10AM - 4PM</span></p>
+            <p class="flex justify-between">Sunday <span class="text-red-200">Closed</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 flex flex-col md:flex-row justify-between text-xs text-gray-400">
+        <span>© 2025 Prospecta Build X. All rights reserved.</span>
+        <div class="flex gap-4 mt-2 md:mt-0">
+          <a href="#" class="hover:text-amber-400">Privacy</a>
+          <a href="#" class="hover:text-amber-400">Terms</a>
+          <a href="#" class="hover:text-amber-400">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+ <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+
+         //======================project filters navbar=========================
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const filter = this.getAttribute("data-filter");
+          const section = this.closest("div").parentElement;
+          const list = section.querySelector(".project-list");
+          const items = list.querySelectorAll("li");
+
+          // Reset active states
+          section.querySelectorAll(".filter-btn").forEach((b) => {
+            b.classList.remove("bg-navy", "text-white");
+            b.classList.add("bg-gray-100", "text-navy");
+          });
+
+          // Set active button style
+          this.classList.add("bg-navy", "text-white");
+          this.classList.remove("bg-gray-100", "text-navy");
+
+          // Apply filter
+          items.forEach((item) => {
+            const type = item.getAttribute("data-type");
+            item.style.display =
+              filter === "all" || type === filter ? "flex" : "none";
+          });
+        });
+      });
+     
+    // Scroll animation trigger why choose us section
+    const elements = document.querySelectorAll(
+        ".animate-fadeInUp, .animate-fadeInLeft"
+    );
+    window.addEventListener("scroll", () => {
+        elements.forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight - 60) {
+                el.classList.add("active");
+            }
+        });
+    });
+
+    </script>
+
+    
